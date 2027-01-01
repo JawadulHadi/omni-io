@@ -5,18 +5,18 @@
 #   docker compose up -d --build
 #
 # Migrations run automatically before the API and worker start.
-name: omniio
+name: omnisupport
 
 x-backend: &backend
   build:
     context: ..
     dockerfile: deploy/api.Dockerfile
-  image: omniio-api:latest
+  image: omnisupport-api:latest
   restart: unless-stopped
   env_file: .env
   environment: &backend-env
     NODE_ENV: production
-    DATABASE_URL: postgres://omniio_app:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@postgres:5432/omniio
+    DATABASE_URL: postgres://omnisupport_app:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-omnisupport}
     REDIS_URL: redis://redis:6379
     CONSOLE_ORIGIN: https://${DOMAIN:?set DOMAIN}
     GOOGLE_CALLBACK_URL: https://${DOMAIN}/auth/google/callback
@@ -28,15 +28,15 @@ services:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
-      POSTGRES_USER: omniio
+      POSTGRES_USER: ${POSTGRES_USER:-omnisupport}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-      POSTGRES_DB: omniio
+      POSTGRES_DB: ${POSTGRES_DB:-omnisupport}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U omniio -d omniio"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-omnisupport} -d ${POSTGRES_DB:-omnisupport}"]
       interval: 5s
       timeout: 3s
       retries: 30
@@ -58,7 +58,7 @@ services:
     restart: "no"
     command: ["node", "dist/migrate.js"]
     environment:
-      DATABASE_MIGRATOR_URL: postgres://omniio:${POSTGRES_PASSWORD}@postgres:5432/omniio
+      DATABASE_MIGRATOR_URL: postgres://${POSTGRES_USER:-omnisupport}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-omnisupport}
     depends_on:
       postgres:
         condition: service_healthy
@@ -86,7 +86,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/web.Dockerfile
-    image: omniio-web:latest
+    image: omnisupport-web:latest
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}

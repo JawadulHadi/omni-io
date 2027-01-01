@@ -7,10 +7,10 @@ git clone https://github.com/JawadulHadi/omnisupport.git && cd omnisupport
 
 cd backend
 cp .env.example .env               # AI_PROVIDER=fake: no API key needed
-docker compose up -d --wait        # Postgres 16 + pgvector, Redis 7, the omniio_app role
+docker compose up -d --wait        # Postgres 16 + pgvector, Redis 7, the omnisupport_app role
 npm ci
 npm run migrate                    # as the schema owner
-npm run seed                       # demo@omniio.dev / demo-password-123
+npm run seed                       # demo@omnisupport.dev / demo-password-123
 npm run start:dev                  # API    → http://localhost:3000/graphql
 npm run worker:dev                 # worker (second terminal)
 
@@ -20,7 +20,7 @@ npm ci && npm run dev              # console → http://localhost:5173
 
 ## A five-minute tour
 
-1. Sign in as `demo@omniio.dev` / `demo-password-123`.
+1. Sign in as `demo@omnisupport.dev` / `demo-password-123`.
 2. **Documents:** upload the files in [`samples/`](https://github.com/JawadulHadi/omnisupport/tree/main/samples) and watch the ingestion progress live.
 3. **Playground:** ask one of the sample questions. You get a Tier 1 answer with verified citations and the full decision trace.
 4. Force a failure by adding a marker to the question. The answer drops to Tier 2 instead of failing:
@@ -41,6 +41,6 @@ Set `AI_PROVIDER=gemini` and `GEMINI_API_KEY` in `backend/.env`. Then set the si
 ```JSON
 cd backend
 npm test            # unit tests: ladder branches, breakers, grounding, chunking, auth guard, prompt, MCP tools
-npm run test:e2e    # against the real Postgres, as omniio_app: RLS, invitations, vector-search fallback, retention
+npm run test:e2e    # against the real Postgres, as omnisupport_app: RLS, invitations, vector-search fallback, retention
 cd ../frontend && npm run build
 ```

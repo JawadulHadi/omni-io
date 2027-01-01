@@ -42,7 +42,7 @@ async function bootstrap() {
   app.enableShutdownHooks();
   const port = cfg.get('PORT', { infer: true });
   await app.listen(port);
-  logger.log(`Omni.io API on :${port} — GraphQL at /graphql, widget at /w/:key, MCP at /mcp${staticDir ? ', console at /' : ''}`);
+  logger.log(`OmniSupport API on :${port} — GraphQL at /graphql, widget at /w/:key, MCP at /mcp${staticDir ? ', console at /' : ''}`);
 
   // Single-container hosting: the ingestion worker shares this process instead of running as its own.
   if (cfg.get('RUN_WORKER_IN_PROCESS', { infer: true })) {

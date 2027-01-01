@@ -10,7 +10,7 @@ On a fresh Ubuntu or Debian server, [`deploy/install.sh`](../deploy/install.sh) 
 2. Install Docker with the Compose plugin, then:
 
    ```sh
-   git clone https://github.com/JawadulHadi/omnisupport.git && cd omni-io/deploy
+   git clone https://github.com/JawadulHadi/omnisupport.git && cd omnisupport/deploy
    cp .env.example .env
    # Fill in DOMAIN, the two database passwords, JWT_SECRET, and GEMINI_API_KEY (or AI_PROVIDER=fake).
    docker compose up -d --build
@@ -20,11 +20,21 @@ On a fresh Ubuntu or Debian server, [`deploy/install.sh`](../deploy/install.sh) 
 
 Migrations run automatically, as the schema owner, before the API and worker start. Upgrading is `git pull && docker compose up -d --build`.
 
+**Upgrading an install made before the rename to OmniSupport:** add these three lines to `deploy/.env` first, so Compose keeps using the existing volumes and database. The app role itself is renamed by migration 0005.
+
+```
+COMPOSE_PROJECT_NAME=omniio
+POSTGRES_USER=omniio
+POSTGRES_DB=omniio
+```
+
+For the development database in `backend/`, run `docker compose down -v` once and start again.
+
 To try it on your own machine, set `DOMAIN=localhost`. Caddy then uses its own local certificate authority, so the browser warns once.
 
 | Service      | Image                      | Notes                                                                                      |
 | ------------ | -------------------------- | ------------------------------------------------------------------------------------------ |
-| `postgres` | `pgvector/pgvector:pg16` | `deploy/initdb/` creates the `omniio_app` role from `APP_DB_PASSWORD` on first start |
+| `postgres` | `pgvector/pgvector:pg16` | `deploy/initdb/` creates the `omnisupport_app` role from `APP_DB_PASSWORD` on first start |
 | `redis`    | `redis:7-alpine`         | Append-only file on a volume                                                               |
 | `migrate`  | `deploy/api.Dockerfile`  | `node dist/migrate.js`, then exits                                                       |
 | `api`      | `deploy/api.Dockerfile`  | `node dist/main.js` on port 3000, inside the network only                                |
@@ -49,15 +59,17 @@ Runtime: Node 22.12 or later (Nest 12 is ESM-only and is loaded through `require
 
 ## Database
 
+The owner role needs `CREATEROLE`: the migrations create the app role and rename it.
+
 1. Create the database, an **owner** role for migrations, and the **app** role:
 
    ```sql
-   create role omniio_app login password '<strong secret>' nosuperuser nobypassrls nocreatedb nocreaterole;
+   create role omnisupport_app login password '<strong secret>' nosuperuser nobypassrls nocreatedb nocreaterole;
    ```
 
-   The migration also creates `omniio_app` as `NOLOGIN` if it's missing. You then only need `alter role omniio_app login password '…'`.
+   The migration also creates `omnisupport_app` as `NOLOGIN` if it's missing. You then only need `alter role omnisupport_app login password '…'`.
 2. Run migrations as the owner: `DATABASE_MIGRATOR_URL=postgres://owner:…@host/db node dist/migrate.js` (or `npm run migrate` from a checkout). Migrations are forward-only, and each file runs in its own transaction under an advisory lock.
-3. Give the API and worker **only** `DATABASE_URL=postgres://omniio_app:…@host/db`.
+3. Give the API and worker **only** `DATABASE_URL=postgres://omnisupport_app:…@host/db`.
 4. Managed Postgres (RDS, Cloud SQL, Neon, Supabase): make sure pgvector is 0.8 or later (`select extversion from pg_extension where extname = 'vector'`). `match_chunks` relies on `hnsw.iterative_scan`.
 
 ## Configuration checklist
@@ -94,7 +106,7 @@ location /                                { try_files $uri /index.html; }
 
 ```html
 <script src="https://console.example.com/widget.js"
-        data-omniio-key="WIDGET_KEY"
+        data-omnisupport-key="WIDGET_KEY"
         data-api-base="https://api.example.com" async></script>
 ```
 

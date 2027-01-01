@@ -4,7 +4,7 @@
 # Step by step: docs/deploy-render-free.md
 services:
   - type: web
-    name: omniio
+    name: omniio # existing service; renaming here would create a second one
     runtime: docker
     plan: free
     region: ohio # next to Neon's us-east-2; keep the app in the same region as your database

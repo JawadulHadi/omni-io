@@ -35,7 +35,7 @@ Please include the affected version or commit, reproduction steps, and the impac
 
 ## Security model
 
-- [docs/multi-tenancy.md](docs/multi-tenancy.md): row-level security, the `omniio_app` role, the unit-of-work transaction.
+- [docs/multi-tenancy.md](docs/multi-tenancy.md): row-level security, the `omnisupport_app` role, the unit-of-work transaction.
 - [ADR 0006](docs/adr/0006-rotating-refresh-tokens.md): access and refresh tokens.
 - [ADR 0005](docs/adr/0005-model-output-is-untrusted.md): how model output and retrieved content are handled.
 - [ADR 0008](docs/adr/0008-mcp-streamable-http.md): MCP authentication and scope.
@@ -44,7 +44,7 @@ Please include the affected version or commit, reproduction steps, and the impac
 
 Self-hosters should:
 
-- Run the API and worker as `omniio_app` (`NOBYPASSRLS`), never as the migration owner or a superuser.
+- Run the API and worker as `omnisupport_app` (`NOBYPASSRLS`), never as the migration owner or a superuser.
 - Set `NODE_ENV=production`, `COOKIE_SECURE=true`, a random `JWT_SECRET` of at least 32 characters, and the correct `TRUST_PROXY`.
 - Keep `ALLOW_SIGNUP=false` until email verification ships; onboard people with invite links.
 - Use a paid-tier model API key, so customer content isn't used for training, and record that in your DPA.

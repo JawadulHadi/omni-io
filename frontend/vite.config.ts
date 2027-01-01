@@ -7,7 +7,7 @@ const API = process.env.VITE_DEV_API ?? 'http://localhost:3000';
 
 /** Serve the hosted widget page (widget.html) at /w/:key in dev, like the production rewrite does. */
 const widgetPageRewrite = (): Plugin => ({
-  name: 'omniio-widget-page',
+  name: 'omnisupport-widget-page',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       if (req.url && /^\/w\/[0-9a-f]{32}\/?(\?.*)?$/.test(req.url)) req.url = '/widget.html';

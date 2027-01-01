@@ -1,6 +1,6 @@
 # Architecture
 
-The full document, with 14 diagrams, is **[System Architecture](https://github.com/JawadulHadi/omnisupport/blob/main/docs/gist/omni-io-architecture.md)**. It covers system context, runtime containers, the module map, the request pipeline, the ladder, sequence diagrams, the data model, isolation layers and deployment.
+The full document, with 14 diagrams, is **[System Architecture](https://github.com/JawadulHadi/omnisupport/blob/main/docs/gist/omnisupport-architecture.md)**. It covers system context, runtime containers, the module map, the request pipeline, the ladder, sequence diagrams, the data model, isolation layers and deployment.
 
 ```mermaid
 flowchart LR
@@ -9,8 +9,8 @@ flowchart LR
   M["AI assistants"] -- "MCP /mcp" --> API
   API["NestJS API<br/>guards · ladder · DbService"] -- "ids only" --> Q[("Redis · BullMQ")]
   Q --> WK["Ingestion worker"]
-  API -- "omniio_app · RLS" --> PG[("Postgres 16 + pgvector")]
-  WK -- "omniio_app · RLS" --> PG
+  API -- "omnisupport_app · RLS" --> PG[("Postgres 16 + pgvector")]
+  WK -- "omnisupport_app · RLS" --> PG
   API & WK -- "embed · generate" --> G["Gemini"]
 ```
 

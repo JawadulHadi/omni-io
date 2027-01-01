@@ -120,7 +120,7 @@ export function LoginPage({ inviteToken, onInvitation }: { inviteToken?: string;
               </>
             )}
             <Field label="Email" htmlFor="email">
-              <Input id="email" name="email" type="email" required autoComplete="email" defaultValue={import.meta.env.DEV && mode === 'signin' ? 'demo@omniio.dev' : undefined} />
+              <Input id="email" name="email" type="email" required autoComplete="email" defaultValue={import.meta.env.DEV && mode === 'signin' ? 'demo@omnisupport.dev' : undefined} />
             </Field>
             <Field label="Password" htmlFor="password" hint={mode === 'signup' ? 'At least 10 characters.' : undefined}>
               <Input
@@ -147,7 +147,7 @@ export function LoginPage({ inviteToken, onInvitation }: { inviteToken?: string;
           {!canSignUp && <p className="text-center text-xs text-muted-foreground">New here? Ask a workspace admin for an invite link.</p>}
           {import.meta.env.DEV && mode === 'signin' && !inviteToken && (
             <p className="text-center text-xs text-muted-foreground">
-              Seeded demo: demo@omniio.dev / demo-password-123 (<code>npm run seed</code>)
+              Seeded demo: demo@omnisupport.dev / demo-password-123 (<code>npm run seed</code>)
             </p>
           )}
         </CardContent>

@@ -43,14 +43,14 @@ export class McpToolsService {
   ) {}
 
   createServer(user: AuthUser): McpServer {
-    const server = new McpServer({ name: 'omniio', version: '1.1.0' });
+    const server = new McpServer({ name: 'omnisupport', version: '1.1.0' });
     const workspaceId = z.string().uuid().describe('Workspace id from list_workspaces');
 
     server.registerTool(
       'list_workspaces',
       {
         title: 'List workspaces',
-        description: 'List the Omni.io workspaces you are a member of, with your role in each.',
+        description: 'List the OmniSupport workspaces you are a member of, with your role in each.',
         inputSchema: {},
         annotations: READ_ONLY,
       },

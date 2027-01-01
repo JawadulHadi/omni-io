@@ -61,16 +61,16 @@ async function main() {
 }
 
 /**
- * Managed Postgres (Neon, Supabase, ...) has no init script to give omniio_app a
+ * Managed Postgres (Neon, Supabase, ...) has no init script to give omnisupport_app a
  * login — migration 0003 creates it NOLOGIN. With APP_DB_PASSWORD set, set it here,
  * on every run, so rotating the password is just changing the variable.
  */
 async function enableAppLogin(client: Client) {
   const password = process.env.APP_DB_PASSWORD;
   if (!password) return;
-  const { rows } = await client.query(`select format('alter role omniio_app with login password %L', $1::text) as sql`, [password]);
+  const { rows } = await client.query(`select format('alter role omnisupport_app with login password %L', $1::text) as sql`, [password]);
   await client.query(rows[0].sql);
-  console.log('omniio_app can log in');
+  console.log('omnisupport_app can log in');
 }
 
 main().catch((err) => {

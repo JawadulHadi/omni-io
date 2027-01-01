@@ -8,7 +8,7 @@ Run the whole stack (Postgres with pgvector, Redis, the API, the worker and Cadd
 | Disk | 200 GB of boot and block volumes |
 | Outbound traffic | 10 TB per month |
 
-Why not a free platform tier instead? Omni.io needs a background worker and a database that persists. Render's free plan, for example, has no background workers, deletes free Postgres databases after 30 days, and sleeps after 15 minutes. A free VM runs everything with no such limits.
+Why not a free platform tier instead? OmniSupport needs a background worker and a database that persists. Render's free plan, for example, has no background workers, deletes free Postgres databases after 30 days, and sleeps after 15 minutes. A free VM runs everything with no such limits.
 
 ## 1. Create the Oracle Cloud account
 
@@ -52,7 +52,7 @@ Using a domain you already own instead? Add an `A` record pointing at the VM's I
 
 ## 5. Optional: a Gemini API key
 
-Without a key, Omni.io runs with the offline demo provider. Answers are extractive and no AI is involved.
+Without a key, OmniSupport runs with the offline demo provider. Answers are extractive and no AI is involved.
 
 For real answers, create a key at [Google AI Studio](https://aistudio.google.com/apikey). Its free tier is rate-limited, and you can see your project's current limits in AI Studio.
 
@@ -69,7 +69,7 @@ curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omnisupport/main/deploy
 The script:
 - asks for the Gemini key (press Enter to skip);
 - installs Docker and opens the host firewall;
-- writes `/opt/omni-io/deploy/.env` with fresh secrets;
+- writes `/opt/omnisupport/deploy/.env` with fresh secrets;
 - builds and starts everything, which takes about 10 minutes on the ARM VM;
 - checks that HTTPS works.
 
@@ -81,20 +81,20 @@ It's safe to run again; that is also how you upgrade.
 2. Make the instance invite-only:
 
    ```sh
-   sudo sed -i 's/^ALLOW_SIGNUP=.*/ALLOW_SIGNUP=false/' /opt/omni-io/deploy/.env
-   cd /opt/omni-io/deploy && sudo docker compose up -d
+   sudo sed -i 's/^ALLOW_SIGNUP=.*/ALLOW_SIGNUP=false/' /opt/omnisupport/deploy/.env
+   cd /opt/omnisupport/deploy && sudo docker compose up -d
    ```
 
 3. Invite teammates from **Members → Invite someone**.
 
 ## Running it
 
-| Task | Command (in `/opt/omni-io/deploy`) |
+| Task | Command (in `/opt/omnisupport/deploy`) |
 | --- | --- |
 | Upgrade | Re-run the install command |
 | Logs | `sudo docker compose logs -f api worker` |
 | Status | `sudo docker compose ps` and `curl https://<host>/health` |
-| Back up the database | `sudo docker compose exec -T postgres pg_dump -U omniio omniio \| gzip > omniio-$(date +%F).sql.gz` |
+| Back up the database | `sudo docker compose exec -T postgres pg_dump -U omnisupport omnisupport \| gzip > omnisupport-$(date +%F).sql.gz` |
 | Change settings | Edit `.env`, then `sudo docker compose up -d` |
 
 Copy backups off the VM: everything lives on that one machine.

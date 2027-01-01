@@ -4,6 +4,12 @@ All notable changes to Omni.io are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Changed
+
+- Renamed the product to OmniSupport. Migration 0005 renames the app database role to `omnisupport_app`.
+- The widget attribute is `data-omnisupport-key`; `data-omniio-key` still works.
+- Before upgrading an existing Compose install, see [docs/deployment.md](docs/deployment.md).
+
 ### Planned
 
 - Tier-mix and latency metrics (OpenTelemetry) with alerting on fallback rate.

@@ -166,7 +166,7 @@
         "docs/deploy-oracle-free.md",
         "docs/deploy-render-free.md",
         "docs/deployment.md",
-        "docs/gist/omni-io-architecture.md",
+        "docs/gist/omnisupport-architecture.md",
         "docs/maintainers/publish-wiki.sh",
         "docs/maintainers/repository-settings.md",
         "docs/multi-tenancy.md",

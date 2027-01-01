@@ -69,7 +69,7 @@ async function authCall(path: string, body?: unknown): Promise<AuthResponse> {
 }
 
 function withLock<T>(fn: () => Promise<T>): Promise<T> {
-  return navigator.locks ? (navigator.locks.request('omniio-auth-rotation', fn) as Promise<T>) : fn();
+  return navigator.locks ? (navigator.locks.request('omnisupport-auth-rotation', fn) as Promise<T>) : fn();
 }
 
 function decodeSub(token: string): string {

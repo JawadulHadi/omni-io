@@ -1,6 +1,6 @@
 # Release process
 
-Omni.io follows [Semantic Versioning](https://semver.org) and [Keep a Changelog](https://keepachangelog.com).
+OmniSupport follows [Semantic Versioning](https://semver.org) and [Keep a Changelog](https://keepachangelog.com).
 
 1. On a branch, move the entries under **Unreleased** in `CHANGELOG.md` to a new `## [x.y.z] - YYYY-MM-DD` section and update the compare links.
 2. Bump `version` in `backend/package.json`, `frontend/package.json`, both lockfiles' root entries, and the MCP server version in `backend/src/modules/mcp/mcp.tools.ts`.

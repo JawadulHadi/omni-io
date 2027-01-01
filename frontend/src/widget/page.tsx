@@ -7,7 +7,7 @@ import { WidgetApp } from './WidgetApp';
 const key = window.location.pathname.match(/^\/w\/([0-9a-f]{32})/)?.[1] ?? '';
 const apiBase: string = import.meta.env.VITE_API_BASE ?? window.location.origin;
 
-createRoot(document.getElementById('omniio-widget-root')!).render(
+createRoot(document.getElementById('omnisupport-widget-root')!).render(
   <StrictMode>
     <WidgetApp widgetKey={key} apiBase={apiBase} mode="page" />
   </StrictMode>,

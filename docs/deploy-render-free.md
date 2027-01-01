@@ -4,7 +4,7 @@ Three free plans, none of which asks for a credit card:
 
 | Service | Runs | Free plan |
 | --- | --- | --- |
-| [Render](https://render.com) | Omni.io itself: the API, the console and the ingestion worker in one container ([`deploy/render.Dockerfile`](../deploy/render.Dockerfile)) | 512 MB RAM, 0.1 CPU, 750 hours a month. Sleeps after 15 minutes without visitors |
+| [Render](https://render.com) | OmniSupport itself: the API, the console and the ingestion worker in one container ([`deploy/render.Dockerfile`](../deploy/render.Dockerfile)) | 512 MB RAM, 0.1 CPU, 750 hours a month. Sleeps after 15 minutes without visitors |
 | [Neon](https://neon.com) | Postgres with pgvector | 0.5 GB of storage, 100 compute-hours a month. Sleeps after 5 minutes idle and wakes on the next query |
 | [Redis Cloud](https://redis.io/try-free/) | Redis (queue and rate limits) | 30 MB, 30 connections, 100 operations a second |
 
@@ -21,7 +21,7 @@ Expect about 30 minutes for the whole setup.
    - Note the region in the host name (for example `us-east-2`). Render should run in the matching region: `render.yaml` uses `ohio`, which sits next to Neon's `us-east-2`. If your Neon project is elsewhere, change `region` (Render offers `oregon`, `ohio`, `virginia`, `frankfurt`, `singapore`).
    - Keep it somewhere private. It's the database owner's password.
 
-You don't need to create tables, users or extensions. Omni.io's migrations do all of it on first start, including the restricted `omniio_app` role the app connects as.
+You don't need to create tables, users or extensions. OmniSupport's migrations do all of it on first start, including the restricted `omnisupport_app` role the app connects as.
 
 ## 2. Redis Cloud: the queue
 
@@ -32,12 +32,12 @@ You don't need to create tables, users or extensions. Omni.io's migrations do al
 
 ## 3. Optional: a Gemini API key
 
-For real AI answers, create a free key at [Google AI Studio](https://aistudio.google.com/apikey); its free tier is rate-limited. Without a key, Omni.io gives offline demo answers.
+For real AI answers, create a free key at [Google AI Studio](https://aistudio.google.com/apikey); its free tier is rate-limited. Without a key, OmniSupport gives offline demo answers.
 
 ## 4. Render: the app
 
 1. Sign up at [render.com](https://render.com) with your GitHub account.
-2. Choose **New → Blueprint**, then pick the `omni-io` repository (branch `main`). Render reads [`render.yaml`](../render.yaml).
+2. Choose **New → Blueprint**, then pick the `omnisupport` repository (branch `main`). Render reads [`render.yaml`](../render.yaml).
 3. Fill in the three values it asks for:
    - `DATABASE_MIGRATOR_URL`: the Neon string from step 1
    - `REDIS_URL`: the URL from step 2
@@ -68,7 +68,7 @@ Every push to `main` redeploys automatically. Migrations run on start.
 ## Good to know
 
 - **Render may ask a few accounts for a card.** Some new accounts get a one-time card check to prevent abuse. If that happens to you, the alternative is running the [Docker Compose stack](deployment.md) on your own computer and exposing it with a tunnel.
-- **Sizing.** Omni.io uses about 100 MB of the 512 MB, so it fits comfortably. PDFs are parsed one at a time with a 128 MB cap; very large PDFs on 0.1 CPU can take up to 2 minutes.
+- **Sizing.** OmniSupport uses about 100 MB of the 512 MB, so it fits comfortably. PDFs are parsed one at a time with a 128 MB cap; very large PDFs on 0.1 CPU can take up to 2 minutes.
 - **Rate limits by visitor IP.** These use `TRUST_PROXY=3`, the number of proxies Render users report in front of the app. If everyone seems to share one rate limit, adjust it.
 - **Storage.** Neon's 0.5 GB holds the text and vectors of a few thousand pages. The **Answer audit** keeps questions for 90 days (`ANSWER_RETENTION_DAYS`).
 - **Backups.** Neon keeps a short restore window on the free plan. For anything important, export regularly: `pg_dump "<your Neon string>" > backup.sql`.

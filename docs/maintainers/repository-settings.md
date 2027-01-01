@@ -29,10 +29,10 @@ gh repo edit JawadulHadi/omnisupport \
 
 | Field | Value |
 | --- | --- |
-| **File name** | `omni-io-architecture.md`. A gist's title is its first file name, so keep this one |
-| **Description** | Omni.io system architecture: a multi-tenant RAG support engine that degrades gracefully instead of failing. NestJS · PostgreSQL RLS + pgvector · BullMQ · Gemini · MCP. 14 Mermaid diagrams. |
+| **File name** | `omnisupport-architecture.md`. A gist's title is its first file name, so keep this one |
+| **Description** | OmniSupport system architecture: a multi-tenant RAG support engine that degrades gracefully instead of failing. NestJS · PostgreSQL RLS + pgvector · BullMQ · Gemini · MCP. 14 Mermaid diagrams. |
 | **Visibility** | Public |
-| **Content** | Paste [`docs/gist/omni-io-architecture.md`](../gist/omni-io-architecture.md) as is. GitHub renders the Mermaid diagrams in gists |
+| **Content** | Paste [`docs/gist/omnisupport-architecture.md`](../gist/omnisupport-architecture.md) as is. GitHub renders the Mermaid diagrams in gists |
 
 After you create it, put the gist URL in the repository's **Website** field (until there is a live demo), the README header and the LinkedIn Featured section.
 

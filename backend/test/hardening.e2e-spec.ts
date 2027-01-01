@@ -1,5 +1,5 @@
 /**
- * Integration tests for migration 0004 against the real Postgres, as omniio_app:
+ * Integration tests for migration 0004 against the real Postgres, as omnisupport_app:
  * invitation links, the exact vector-search fallback and retention.
  *
  * Uses TEST_DATABASE_URL (falls back to DATABASE_URL). Skipped if neither is set.

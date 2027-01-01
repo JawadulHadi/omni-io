@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { Client } from 'pg';
 import { hashPassword } from '../src/modules/auth/password';
 
-const EMAIL = 'demo@omniio.dev';
+const EMAIL = 'demo@omnisupport.dev';
 const PASSWORD = 'demo-password-123';
 
 const FAQS = [
@@ -38,9 +38,10 @@ async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
   try {
-    const existing = await client.query('select id from auth_find_user($1)', [EMAIL]);
-    if (existing.rows.length > 0) {
-      console.log(`Already seeded — sign in as ${EMAIL} / ${PASSWORD}`);
+    for (const email of [EMAIL, 'demo@omniio.dev']) {
+      const existing = await client.query('select id from auth_find_user($1)', [email]);
+      if (existing.rows.length === 0) continue;
+      console.log(`Already seeded — sign in as ${email} / ${PASSWORD}`);
       return;
     }
 

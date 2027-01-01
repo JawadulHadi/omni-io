@@ -1,6 +1,6 @@
 # The resilience ladder
 
-The ladder is the core promise of Omni.io: **every q`uestion gets an answer, and the answer is never worse than it has to be.** When the model, the embedding API or the database misbehaves, quality steps down one rung instead of the customer seeing an error.
+The ladder is the core promise of OmniSupport: **every q`uestion gets an answer, and the answer is never worse than it has to be.** When the model, the embedding API or the database misbehaves, quality steps down one rung instead of the customer seeing an error.
 
 The whole ladder is one method, [`AnswerService.askQuestion`](../backend/src/modules/answer/answer.service.ts), and it never throws. The only exception is a call made with no tenant in context, which is a programming error, not a runtime failure.
 
