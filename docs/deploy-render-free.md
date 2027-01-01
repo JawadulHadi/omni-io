@@ -44,7 +44,7 @@ For real AI answers, create a free key at [Google AI Studio](https://aistudio.go
    - `GEMINI_API_KEY`: your key, or leave it empty
 4. Click **Apply**.
 
-The first build takes about 10 minutes. When the service shows **Live**, open its URL (`https://omnisupport-xxxx.onrender.com`). Render generated `JWT_SECRET` and `APP_DB_PASSWORD` for you.
+The first build takes about 10 minutes. When the service shows **Live**, open its URL (`https://omniio-xxxx.onrender.com`). Render generated `JWT_SECRET` and `APP_DB_PASSWORD` for you.
 
 ## 5. Create your account, then close sign-up
 

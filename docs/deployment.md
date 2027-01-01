@@ -20,6 +20,16 @@ On a fresh Ubuntu or Debian server, [`deploy/install.sh`](../deploy/install.sh) 
 
 Migrations run automatically, as the schema owner, before the API and worker start. Upgrading is `git pull && docker compose up -d --build`.
 
+**Upgrading an install made before the rename to OmniSupport:** add these three lines to `deploy/.env` first, so Compose keeps using the existing volumes and database. The app role itself is renamed by migration 0005.
+
+```
+COMPOSE_PROJECT_NAME=omniio
+POSTGRES_USER=omniio
+POSTGRES_DB=omniio
+```
+
+For the development database in `backend/`, run `docker compose down -v` once and start again.
+
 To try it on your own machine, set `DOMAIN=localhost`. Caddy then uses its own local certificate authority, so the browser warns once.
 
 | Service      | Image                      | Notes                                                                                      |
@@ -48,6 +58,8 @@ Each API instance runs its own BullMQ `QueueEvents` listener, so live ingestion 
 Runtime: Node 22.12 or later (Nest 12 is ESM-only and is loaded through `require(esm)`). The images use Node 24 LTS, which the unit tests also need.
 
 ## Database
+
+The owner role needs `CREATEROLE`: the migrations create the app role and rename it.
 
 1. Create the database, an **owner** role for migrations, and the **app** role:
 

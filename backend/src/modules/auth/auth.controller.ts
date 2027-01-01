@@ -11,6 +11,11 @@ import { GoogleOAuthService } from './google-oauth.service';
 
 const REFRESH_COOKIE = 'omnisupport_rt';
 const STATE_COOKIE = 'omnisupport_oauth';
+// Names used before the rename; still read so existing sessions survive the upgrade.
+const OLD_REFRESH_COOKIE = 'omniio_rt';
+const OLD_STATE_COOKIE = 'omniio_oauth';
+
+const refreshToken = (req: Request): string | undefined => req.cookies?.[REFRESH_COOKIE] ?? req.cookies?.[OLD_REFRESH_COOKIE];
 
 /**
  * REST, not GraphQL, because these endpoints set and read an httpOnly cookie.
@@ -49,7 +54,7 @@ export class AuthController {
   @HttpCode(200)
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     try {
-      return this.respond(res, await this.auth.refresh(req.cookies?.[REFRESH_COOKIE]));
+      return this.respond(res, await this.auth.refresh(refreshToken(req)));
     } catch (err) {
       this.clearSession(res);
       throw err;
@@ -59,13 +64,14 @@ export class AuthController {
   @Post('switch-workspace')
   @HttpCode(200)
   async switchWorkspace(@Req() req: Request, @Body() dto: SwitchWorkspaceDto, @Res({ passthrough: true }) res: Response) {
-    return this.respond(res, await this.auth.refresh(req.cookies?.[REFRESH_COOKIE], dto.workspaceId));
+    return this.respond(res, await this.auth.refresh(refreshToken(req), dto.workspaceId));
   }
 
   @Post('logout')
   @HttpCode(204)
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     await this.auth.logout(req.cookies?.[REFRESH_COOKIE]);
+    await this.auth.logout(req.cookies?.[OLD_REFRESH_COOKIE]);
     this.clearSession(res);
   }
 
@@ -91,9 +97,10 @@ export class AuthController {
     @Res() res: Response,
   ) {
     res.clearCookie(STATE_COOKIE, { path: '/auth/google' });
+    res.clearCookie(OLD_STATE_COOKIE, { path: '/auth/google' });
     const origin = this.cfg.get('CONSOLE_ORIGIN', { infer: true }).split(',')[0];
     try {
-      const { profile, inviteToken } = await this.google.complete(code, state, req.cookies?.[STATE_COOKIE]);
+      const { profile, inviteToken } = await this.google.complete(code, state, req.cookies?.[STATE_COOKIE] ?? req.cookies?.[OLD_STATE_COOKIE]);
       const session = await this.auth.loginWithGoogle(profile, inviteToken);
       this.respond(res, session);
       res.redirect(`${origin}/?signin=google${session.invitation ? `&invitation=${session.invitation}` : ''}`);
@@ -104,6 +111,7 @@ export class AuthController {
   }
 
   private respond(res: Response, session: Session) {
+    res.clearCookie(OLD_REFRESH_COOKIE, { path: '/auth' });
     res.cookie(REFRESH_COOKIE, session.refreshToken, {
       httpOnly: true,
       secure: this.secure,
@@ -122,6 +130,7 @@ export class AuthController {
 
   private clearSession(res: Response) {
     res.clearCookie(REFRESH_COOKIE, { path: '/auth' });
+    res.clearCookie(OLD_REFRESH_COOKIE, { path: '/auth' });
   }
 
   private get secure(): boolean {

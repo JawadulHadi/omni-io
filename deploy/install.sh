@@ -13,6 +13,8 @@ set -euo pipefail
 REPO=https://github.com/JawadulHadi/omnisupport.git
 REF=main
 DIR=/opt/omnisupport
+# Installs made before the rename live here and are upgraded in place.
+[[ -f /opt/omni-io/deploy/.env && ! -d /opt/omnisupport ]] && DIR=/opt/omni-io
 DOMAIN=
 GEMINI_KEY="${GEMINI_API_KEY:-}"
 SIGNUP=true
@@ -142,6 +144,12 @@ else
   set_env AI_PROVIDER fake
 fi
 set_env DOMAIN "$DOMAIN"
+# Keep the Compose project, volumes, database and owner of a pre-rename install.
+if [[ "$DIR" == /opt/omni-io ]]; then
+  set_env COMPOSE_PROJECT_NAME omniio
+  set_env POSTGRES_USER omniio
+  set_env POSTGRES_DB omniio
+fi
 if [[ -n "$GEMINI_KEY" ]]; then
   set_env AI_PROVIDER gemini
   set_env GEMINI_API_KEY "$GEMINI_KEY"
