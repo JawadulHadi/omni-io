@@ -47,8 +47,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@nestjs/cli": "^12.0.15",
-    "@nestjs/testing": "^12.7.4",
+    "@nestjs/cli": "^12.1.0",
+    "@nestjs/testing": "^12.7.6",
     "@types/cookie-parser": "^1.4.7",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
@@ -56,7 +56,7 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.11.10",
     "jest": "^30.5.2",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29.4.16",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   },
