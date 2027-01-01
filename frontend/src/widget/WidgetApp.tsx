@@ -43,7 +43,7 @@ export function WidgetApp({ widgetKey, apiBase, mode }: Props) {
       },
       (err: unknown) => {
         setStatus('unavailable');
-        console.warn('[omniio] widget disabled:', (err as Error).message);
+        console.warn('[omnisupport] widget disabled:', (err as Error).message);
       },
     );
   }, [api]);
@@ -84,27 +84,27 @@ export function WidgetApp({ widgetKey, apiBase, mode }: Props) {
   // A bad key at load time: stay invisible rather than show visitors a broken widget.
   if (mode === 'floating' && status !== 'ready' && !theme) return null;
 
-  const style = { '--omniio-primary': theme?.primaryColor ?? '#0f172a' } as CSSProperties;
-  const side = theme?.position === 'left' ? 'omniio-left' : 'omniio-right';
+  const style = { '--omnisupport-primary': theme?.primaryColor ?? '#0f172a' } as CSSProperties;
+  const side = theme?.position === 'left' ? 'omnisupport-left' : 'omnisupport-right';
 
   const panel = (
-    <section className={`omniio-panel ${mode === 'page' ? 'omniio-panel-page' : ''}`} aria-label={theme?.title ?? 'Support chat'} style={style}>
-      <header className="omniio-header">
-        <span className="omniio-title">{theme?.title ?? 'Support'}</span>
+    <section className={`omnisupport-panel ${mode === 'page' ? 'omnisupport-panel-page' : ''}`} aria-label={theme?.title ?? 'Support chat'} style={style}>
+      <header className="omnisupport-header">
+        <span className="omnisupport-title">{theme?.title ?? 'Support'}</span>
         {mode === 'floating' && (
-          <button type="button" className="omniio-icon-button" aria-label="Close chat" onClick={() => setOpen(false)}>
+          <button type="button" className="omnisupport-icon-button" aria-label="Close chat" onClick={() => setOpen(false)}>
             ×
           </button>
         )}
       </header>
-      <div className="omniio-messages" ref={listRef} aria-live="polite">
-        {status === 'loading' && <p className="omniio-muted">Connecting…</p>}
-        {theme && <div className="omniio-bubble omniio-bot">{theme.greeting}</div>}
+      <div className="omnisupport-messages" ref={listRef} aria-live="polite">
+        {status === 'loading' && <p className="omnisupport-muted">Connecting…</p>}
+        {theme && <div className="omnisupport-bubble omnisupport-bot">{theme.greeting}</div>}
         {messages.map((m) => (
-          <div key={m.id} className={`omniio-bubble omniio-${m.role} ${m.tone === 'error' ? 'omniio-error' : ''}`}>
+          <div key={m.id} className={`omnisupport-bubble omnisupport-${m.role} ${m.tone === 'error' ? 'omnisupport-error' : ''}`}>
             <p>{m.text}</p>
             {m.citations && m.citations.length > 0 && (
-              <details className="omniio-sources">
+              <details className="omnisupport-sources">
                 <summary>Sources ({m.citations.length})</summary>
                 <ul>
                   {m.citations.map((c, i) => (
@@ -119,19 +119,19 @@ export function WidgetApp({ widgetKey, apiBase, mode }: Props) {
           </div>
         ))}
         {sending && (
-          <div className="omniio-bubble omniio-bot omniio-typing" aria-label="Answering">
+          <div className="omnisupport-bubble omnisupport-bot omnisupport-typing" aria-label="Answering">
             <span />
             <span />
             <span />
           </div>
         )}
-        {status === 'unavailable' && <p className="omniio-banner">This chat is no longer available. Please refresh the page or contact us another way.</p>}
+        {status === 'unavailable' && <p className="omnisupport-banner">This chat is no longer available. Please refresh the page or contact us another way.</p>}
       </div>
-      {notice && <p className="omniio-notice">{notice}</p>}
-      <form className="omniio-form" onSubmit={send}>
+      {notice && <p className="omnisupport-notice">{notice}</p>}
+      <form className="omnisupport-form" onSubmit={send}>
         <textarea
           ref={inputRef}
-          className="omniio-input"
+          className="omnisupport-input"
           rows={1}
           value={input}
           maxLength={MAX_QUERY}
@@ -146,19 +146,19 @@ export function WidgetApp({ widgetKey, apiBase, mode }: Props) {
             }
           }}
         />
-        <button type="submit" className="omniio-send" disabled={!input.trim() || sending || status !== 'ready'}>
+        <button type="submit" className="omnisupport-send" disabled={!input.trim() || sending || status !== 'ready'}>
           Send
         </button>
       </form>
     </section>
   );
 
-  if (mode === 'page') return <div className="omniio-page">{panel}</div>;
+  if (mode === 'page') return <div className="omnisupport-page">{panel}</div>;
 
   return (
-    <div className={`omniio-root ${side}`} style={style} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+    <div className={`omnisupport-root ${side}`} style={style} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       {open && panel}
-      <button type="button" className="omniio-launcher" aria-expanded={open} aria-label={open ? 'Close support chat' : 'Open support chat'} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="omnisupport-launcher" aria-expanded={open} aria-label={open ? 'Close support chat' : 'Open support chat'} onClick={() => setOpen((o) => !o)}>
         {open ? '×' : '?'}
       </button>
     </div>

@@ -1,4 +1,4 @@
-# Omni.io — Backend & Frontend Architecture Spec
+# OmniSupport — Backend & Frontend Architecture Spec
 
 Sep 28, 2026 (revised Sep 29, 2026 for v1.0.0) · @Jawad Ul Hadi
 
@@ -6,7 +6,7 @@ Sep 28, 2026 (revised Sep 29, 2026 for v1.0.0) · @Jawad Ul Hadi
 
 ## 1. Overview
 
-Omni.io is a multi-tenant AI support engine with a cited-answer → RAG-snippet → FAQ-floor resilience ladder, built on NestJS, PostgreSQL + pgvector, GraphQL, BullMQ and Redis. The design goal is simple: when any dependency fails, the customer still gets a useful answer and the operator can see exactly why.
+OmniSupport is a multi-tenant AI support engine with a cited-answer → RAG-snippet → FAQ-floor resilience ladder, built on NestJS, PostgreSQL + pgvector, GraphQL, BullMQ and Redis. The design goal is simple: when any dependency fails, the customer still gets a useful answer and the operator can see exactly why.
 
 This repository implements everything described here. Where the implementation made a deliberate trade-off, this document says so, and the [ADRs](adr/) record why.
 
@@ -33,8 +33,8 @@ flowchart LR
   Q --> WK["Ingestion worker<br/>(separate process)"]
   WK -- "embed" --> LLM["Gemini"]
   L -- "embed + generate" --> LLM
-  D -- "omniio_app role, RLS" --> PG[("Postgres + pgvector")]
-  WK -- "omniio_app role, RLS" --> PG
+  D -- "omnisupport_app role, RLS" --> PG[("Postgres + pgvector")]
+  WK -- "omnisupport_app role, RLS" --> PG
   Q -. "progress events" .-> API
 ```
 
@@ -163,7 +163,7 @@ Every screen has a designed empty state and error state, rather than falling bac
 
 **Isolation is enforced by Postgres, and the design makes it impossible to bypass by accident:**
 
-- The app connects as `omniio_app`: not the table owner, not a superuser, `NOBYPASSRLS`. Superusers always bypass RLS, and owners do unless it is forced, so connecting as the migration user would silently make every policy decorative. Migrations run as a separate owner role.
+- The app connects as `omnisupport_app`: not the table owner, not a superuser, `NOBYPASSRLS`. Superusers always bypass RLS, and owners do unless it is forced, so connecting as the migration user would silently make every policy decorative. Migrations run as a separate owner role.
 - `DbService.tenant()` is the unit of work. It checks out one pooled connection, opens `BEGIN`, sets the workspace with `set_config('app.workspace_id', …, true)` (transaction-local, so it can't bleed into the next request on that connection), runs the queries, and commits. With no workspace in context it throws rather than running unscoped (fail closed).
 - Policies wrap the setting in `nullif(…, '')`. After a transaction-local set, a pooled connection reads the setting back as `''`, not `NULL`, and `''::uuid` would error on every later unscoped query.
 - A tenant transaction is never held across a model or embedding call, so a slow provider can't pin pool connections.
@@ -226,7 +226,7 @@ Stated limits:
 Paste this into Claude Code, Cursor, or another agentic coding tool to scaffold the system from this spec.
 
 ```markdown
-Build "Omni.io": a multi-tenant AI customer-support knowledge engine.
+Build "OmniSupport": a multi-tenant AI customer-support knowledge engine.
 
 STACK
 - Backend: NestJS (TypeScript), GraphQL (code-first, @nestjs/graphql + Apollo), PostgreSQL + pgvector, plain SQL migrations with a small runner, Redis, BullMQ.

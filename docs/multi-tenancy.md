@@ -4,9 +4,9 @@ Tenant isolation is enforced by **Postgres**, not by remembering to write `WHERE
 
 ## The three ways RLS silently doesn't work — and how each is closed
 
-| Pitfall | What goes wrong | How Omni.io closes it |
+| Pitfall | What goes wrong | How OmniSupport closes it |
 | --- | --- | --- |
-| Connecting as a superuser or the table owner | Superusers always bypass RLS; owners bypass it unless `FORCE ROW LEVEL SECURITY` is set. Every policy becomes decorative | The app connects as `omniio_app`: `NOSUPERUSER NOBYPASSRLS`, not the owner. Migrations use a separate owner role |
+| Connecting as a superuser or the table owner | Superusers always bypass RLS; owners bypass it unless `FORCE ROW LEVEL SECURITY` is set. Every policy becomes decorative | The app connects as `omnisupport_app`: `NOSUPERUSER NOBYPASSRLS`, not the owner. Migrations use a separate owner role |
 | Setting the tenant outside the query's transaction | `set_config(…, true)` run as its own statement is discarded immediately, and the next query may land on a different pooled connection | `DbService.tenant()` runs `BEGIN` → `set_config` → your queries → `COMMIT` on **one** checked-out client |
 | The empty-string setting | Once a pooled connection has run a transaction-local set, the setting reads back as `''` (not `NULL`) in later transactions, and `''::uuid` throws | Every policy uses `nullif(current_setting('app.workspace_id', true), '')::uuid` |
 
@@ -22,8 +22,8 @@ select current_setting('app.workspace_id', true)::uuid;  -- ERROR: invalid input
 
 | Role | Used by | Privileges |
 | --- | --- | --- |
-| `omniio` (owner) | `npm run migrate` only | Owns every table and function |
-| `omniio_app` | API and worker | DML on tenant tables. **Column-level** grants on `users`, so it can't `SELECT password_hash`. `EXECUTE` on the definer functions below. No BYPASSRLS |
+| `omnisupport` (owner) | `npm run migrate` only | Owns every table and function |
+| `omnisupport_app` | API and worker | DML on tenant tables. **Column-level** grants on `users`, so it can't `SELECT password_hash`. `EXECUTE` on the definer functions below. No BYPASSRLS |
 
 RLS is **enabled, not forced**. That lets the owner-owned `SECURITY DEFINER` functions below see across tenants, and nothing else can.
 
@@ -77,7 +77,7 @@ Some lookups and writes have to happen before a workspace is known, or across al
 
 ## Proof
 
-[`backend/test/rls.e2e-spec.ts`](../backend/test/rls.e2e-spec.ts) runs against real Postgres, as `omniio_app`, through the real `DbService`. It checks that:
+[`backend/test/rls.e2e-spec.ts`](../backend/test/rls.e2e-spec.ts) runs against real Postgres, as `omnisupport_app`, through the real `DbService`. It checks that:
 - the role cannot bypass RLS
 - a query with **no WHERE clause** returns only the current tenant's rows
 - nothing is returned outside a tenant transaction, including on a connection that just ran `SET LOCAL`
@@ -96,6 +96,6 @@ Tables that belong to a user rather than a workspace (`users`, `refresh_tokens`,
 1. Add `workspace_id uuid not null references workspaces(id) on delete cascade`.
 2. `alter table … enable row level security;`
 3. Create `tenant_isolation` with **both** `USING` and `WITH CHECK`, using the `nullif(...)` form.
-4. `grant select, insert, update, delete on … to omniio_app;` Grants are explicit per migration — there are no default privileges.
+4. `grant select, insert, update, delete on … to omnisupport_app;` Grants are explicit per migration — there are no default privileges.
 5. Index `(workspace_id, …)` for the access pattern.
 6. Add a case to `rls.e2e-spec.ts`.

@@ -1,6 +1,6 @@
 # API reference
 
-Omni.io exposes three surfaces from one NestJS process:
+OmniSupport exposes three surfaces from one NestJS process:
 
 - **GraphQL** at `/graphql` for the console. HTTP for queries and mutations; WebSocket (`graphql-ws`) for subscriptions.
 - **REST** for things that need cookies, multipart or anonymous access.
@@ -13,7 +13,7 @@ The full GraphQL schema is emitted to [`backend/schema.gql`](../backend/schema.g
 - Send `Authorization: Bearer <accessToken>` on GraphQL, `/documents/upload` and `/mcp`.
 - `/mcp` also accepts a personal access token (`Bearer omni_pat_…`), created under **API tokens** in the console. API tokens are refused on every other route.
 - Access tokens are JWTs, valid for 15 minutes, with `typ: "access"`.
-- Refresh tokens are opaque and live only in the httpOnly `omniio_rt` cookie (path `/auth`, `SameSite=Strict`). Each use rotates them. Presenting a rotated token again revokes the whole session family.
+- Refresh tokens are opaque and live only in the httpOnly `omnisupport_rt` cookie (path `/auth`, `SameSite=Strict`). Each use rotates them. Presenting a rotated token again revokes the whole session family.
 - GraphQL subscriptions send the token in `connectionParams.authorization`.
 
 ## REST

@@ -1,4 +1,4 @@
-# Omni.io - System Architecture
+# OmniSupport - System Architecture
 
 **AI customer support that degrades gracefully instead of failing.** Multi-tenant RAG on NestJS, PostgreSQL row-level security + pgvector, BullMQ, Gemini and React.
 
@@ -33,7 +33,7 @@ Source: [github.com/JawadulHadi/omnisupport](https://github.com/JawadulHadi/omni
 
 Most RAG systems have one mode: working. If the embedding API is down, the model times out, or the model cites a passage it never saw, the customer gets either an error or a confident fabrication.
 
-Omni.io follows three rules:
+OmniSupport follows three rules:
 
 | Rule | How it is enforced |
 | --- | --- |
@@ -53,7 +53,7 @@ flowchart LR
     AIA["AI assistant<br/>(Claude, Cursor, etc.)"]
   end
 
-  subgraph Omni["Omni.io"]
+  subgraph Omni["OmniSupport"]
     SYS["Multi-tenant AI support engine"]
   end
 
@@ -104,8 +104,8 @@ flowchart TB
   RD -- "jobs" --> WRK
   WRK -. "progress events" .-> RD
   RD -. "QueueEvents -> GraphQL subscription" .-> API
-  API -- "omniio_app role" --> PG
-  WRK -- "omniio_app role" --> PG
+  API -- "omnisupport_app role" --> PG
+  WRK -- "omnisupport_app role" --> PG
   API -- "query embedding + Tier 1 generation<br/>(timeout + circuit breaker)" --> GEM
   WRK -- "batch embeddings" --> GEM
 ```
@@ -463,10 +463,10 @@ Isolation is enforced in Postgres, in layers, so that no single application bug 
 flowchart TB
   L1["(1) Request context<br/>AuthGuard puts workspaceId in AsyncLocalStorage<br/>(no workspace -> DbService throws: fail closed)"]
   L2["(2) Unit of work<br/>one short transaction - set_config('app.workspace_id', id, true)<br/>transaction-local, can't leak to the next pooled request"]
-  L3["(3) Database role<br/>omniio_app: not owner - not superuser - NOBYPASSRLS<br/>column grants hide users.password_hash"]
+  L3["(3) Database role<br/>omnisupport_app: not owner - not superuser - NOBYPASSRLS<br/>column grants hide users.password_hash"]
   L4["(4) RLS policy on every tenant table<br/>USING / WITH CHECK (workspace_id = nullif(current_setting(...), '')::uuid)"]
   L5["(5) Narrow SECURITY DEFINER functions<br/>auth_find_user - user_workspaces - workspace_role - resolve_widget_key<br/>invitation_preview - accept_invitation - run_retention (pinned search_path)"]
-  L6["(6) Proof<br/>e2e tests as omniio_app: no-WHERE selects, cross-tenant insert/update/delete,<br/>vector search aimed at another tenant"]
+  L6["(6) Proof<br/>e2e tests as omnisupport_app: no-WHERE selects, cross-tenant insert/update/delete,<br/>vector search aimed at another tenant"]
   L1 --> L2 --> L3 --> L4
   L4 -.-> L5
   L4 -.-> L6
@@ -526,7 +526,7 @@ sequenceDiagram
   participant R as Redis
   participant P as Postgres
 
-  S->>J: loads widget.js (one script tag with data-omniio-key=KEY)
+  S->>J: loads widget.js (one script tag with data-omnisupport-key=KEY)
   J->>A: GET /w/KEY/config
   A->>P: resolve_widget_key(KEY)
   alt key unknown or rotated
@@ -590,7 +590,7 @@ The reference deployment is one server running Docker Compose. The same images r
 flowchart TB
   NET(("Internet")) -- ":80 / :443 (HTTP/3)" --> WEB
 
-  subgraph Host["Single Linux host - docker compose (project: omniio)"]
+  subgraph Host["Single Linux host - docker compose (project: omnisupport)"]
     WEB["web - Caddy<br/>auto-HTTPS - HSTS - nosniff<br/>console + widget static files"]
     API["api - node dist/main.js :3000<br/>healthcheck /health"]
     WRK["worker - node dist/worker.js"]
@@ -601,8 +601,8 @@ flowchart TB
 
   WEB -- "reverse_proxy" --> API
   MIG -- "owner role (DATABASE_MIGRATOR_URL)" --> PG
-  API -- "omniio_app" --> PG
-  WRK -- "omniio_app" --> PG
+  API -- "omnisupport_app" --> PG
+  WRK -- "omnisupport_app" --> PG
   API --> RD
   WRK --> RD
   API & WRK -- "HTTPS" --> GEM["Gemini API"]
@@ -612,7 +612,7 @@ flowchart TB
   API -. "healthy" .-> WEB
 ```
 
-**Start-up order:** Postgres becomes healthy -> `migrate` runs as the schema owner and exits 0 -> the API and worker start as `omniio_app` -> Caddy starts once the API is healthy.
+**Start-up order:** Postgres becomes healthy -> `migrate` runs as the schema owner and exits 0 -> the API and worker start as `omnisupport_app` -> Caddy starts once the API is healthy.
 
 **Scaling path:**
 

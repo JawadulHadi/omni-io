@@ -1,4 +1,4 @@
-# Contributing to Omni.io
+# Contributing to OmniSupport
 
 Thanks for your interest. This guide covers local setup, the conventions the codebase follows, and what a good pull request looks like.
 
@@ -9,7 +9,7 @@ Requirements: Node 24 LTS (the unit tests need 24.9+; the app itself runs on 22.
 ```sh
 cd backend
 cp .env.example .env
-docker compose up -d --wait        # Postgres 16 + pgvector, Redis 7, and the omniio_app role
+docker compose up -d --wait        # Postgres 16 + pgvector, Redis 7, and the omnisupport_app role
 npm ci && npm run migrate && npm run seed
 npm run start:dev                  # API, watch mode
 npm run worker:dev                 # ingestion worker, watch mode (second terminal)
@@ -18,7 +18,7 @@ cd ../frontend
 npm ci && npm run dev              # console at http://localhost:5173
 ```
 
-Sign in as `demo@omniio.dev` / `demo-password-123`, then upload the files in [`samples/`](samples/).
+Sign in as `demo@omnisupport.dev` / `demo-password-123`, then upload the files in [`samples/`](samples/).
 
 `AI_PROVIDER=fake` (the default) needs no API key. To force a failure mode, add `[fail:error]`, `[fail:timeout]`, `[fail:json]`, `[fail:lowconf]` or `[fail:cite]` to a question.
 

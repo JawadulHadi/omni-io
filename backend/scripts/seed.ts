@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { Client } from 'pg';
 import { hashPassword } from '../src/modules/auth/password';
 
-const EMAIL = 'demo@omniio.dev';
+const EMAIL = 'demo@omnisupport.dev';
 const PASSWORD = 'demo-password-123';
 
 const FAQS = [

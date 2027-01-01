@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command install of Omni.io on a fresh Ubuntu or Debian server (x86-64 or ARM),
+# One-command install of OmniSupport on a fresh Ubuntu or Debian server (x86-64 or ARM),
 # for example an Oracle Cloud Always Free VM. It installs Docker, opens ports 80 and
 # 443 in the host firewall, writes deploy/.env with fresh secrets, and starts the
 # whole stack behind Caddy, which gets the HTTPS certificate for --domain.
@@ -12,7 +12,7 @@ set -euo pipefail
 
 REPO=https://github.com/JawadulHadi/omnisupport.git
 REF=main
-DIR=/opt/omni-io
+DIR=/opt/omnisupport
 DOMAIN=
 GEMINI_KEY="${GEMINI_API_KEY:-}"
 SIGNUP=true
@@ -24,7 +24,7 @@ Usage: sudo deploy/install.sh --domain <hostname> [options]
   --domain <host>      Public hostname pointing at this server (required)
   --gemini-key <key>   Gemini API key. Omit to be asked; leave empty for offline demo answers
   --closed-signup      Invite-only from the start (create your account another way first)
-  --dir <path>         Install directory (default /opt/omni-io)
+  --dir <path>         Install directory (default /opt/omnisupport)
   --repo <url>         Git repository (default the public GitHub repo)
   --ref <branch>       Branch or tag (default main)
 EOF
@@ -106,7 +106,7 @@ if [[ -d "$DIR/.git" ]]; then
   git -C "$DIR" checkout --quiet "$REF"
   git -C "$DIR" merge --quiet --ff-only "origin/$REF"
 else
-  step "Downloading Omni.io into $DIR"
+  step "Downloading OmniSupport into $DIR"
   git clone --quiet --branch "$REF" "$REPO" "$DIR"
 fi
 
@@ -200,7 +200,7 @@ ai=$(awk -F= '/^AI_PROVIDER=/ { print $2 }' "$env_file")
 signup=$(awk -F= '/^ALLOW_SIGNUP=/ { print $2 }' "$env_file")
 cat <<EOF
 
-$(printf '\033[1;32m')Omni.io is running: https://$DOMAIN$(printf '\033[0m')
+$(printf '\033[1;32m')OmniSupport is running: https://$DOMAIN$(printf '\033[0m')
 
   AI provider:  $ai$([[ "$ai" == fake ]] && echo " (offline demo answers; add a key with --gemini-key and re-run)")
   Sign-up:      $([[ "$signup" == true ]] && echo "open" || echo "invite-only")
@@ -222,5 +222,5 @@ cat <<EOF
 
   Upgrade:  re-run this script (it keeps .env and your data)
   Logs:     cd $DIR/deploy && sudo docker compose logs -f api worker
-  Backup:   cd $DIR/deploy && sudo docker compose exec -T postgres pg_dump -U omniio omniio | gzip > omniio-\$(date +%F).sql.gz
+  Backup:   cd $DIR/deploy && sudo docker compose exec -T postgres pg_dump -U omnisupport omnisupport | gzip > omnisupport-\$(date +%F).sql.gz
 EOF

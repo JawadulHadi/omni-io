@@ -9,7 +9,7 @@ import { defineConfig, type Plugin } from 'vite';
  * Escapes are valid in strings, templates, regexes and identifiers alike.
  */
 const asciiOnly = (): Plugin => ({
-  name: 'omniio-ascii-only',
+  name: 'omnisupport-ascii-only',
   apply: 'build',
   generateBundle(_options, bundle) {
     for (const file of Object.values(bundle)) {
@@ -34,7 +34,7 @@ export default defineConfig({
     copyPublicDir: false,
     lib: {
       entry: 'src/widget/embed.tsx',
-      name: 'OmniioWidget',
+      name: 'OmniSupportWidget',
       formats: ['iife'],
       fileName: () => 'widget.js',
     },

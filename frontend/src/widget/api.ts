@@ -22,7 +22,7 @@ export class WidgetError extends Error {
   }
 }
 
-/** Absolute URLs: when embedded, relative paths would hit the customer's site, not Omni.io. */
+/** Absolute URLs: when embedded, relative paths would hit the customer's site, not OmniSupport. */
 export function createWidgetApi(apiBase: string, key: string) {
   const base = `${apiBase.replace(/\/$/, '')}/w/${encodeURIComponent(key)}`;
 

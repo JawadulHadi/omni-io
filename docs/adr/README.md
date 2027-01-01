@@ -1,6 +1,6 @@
 # Architecture decision records
 
-These are short records of the decisions that shape Omni.io, in the [Nygard format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions). A new decision gets the next number. A superseded record stays in place and is marked as superseded.
+These are short records of the decisions that shape OmniSupport, in the [Nygard format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions). A new decision gets the next number. A superseded record stays in place and is marked as superseded.
 
 | # | Decision | Status |
 | --- | --- | --- |

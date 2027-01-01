@@ -9,8 +9,8 @@ import { LoginDto, RegisterDto, SwitchWorkspaceDto } from './auth.dto';
 import { AuthService, GoogleAccountExistsException, REFRESH_TTL_DAYS, Session } from './auth.service';
 import { GoogleOAuthService } from './google-oauth.service';
 
-const REFRESH_COOKIE = 'omniio_rt';
-const STATE_COOKIE = 'omniio_oauth';
+const REFRESH_COOKIE = 'omnisupport_rt';
+const STATE_COOKIE = 'omnisupport_oauth';
 
 /**
  * REST, not GraphQL, because these endpoints set and read an httpOnly cookie.

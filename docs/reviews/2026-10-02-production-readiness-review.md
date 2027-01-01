@@ -1,4 +1,4 @@
-# Omni.io — Architecture Review & Path to Production
+# OmniSupport — Architecture Review & Path to Production
 
 Review date: 2 October 2026 · Reviewed at commit `c1e1f77` (`main`, after PR #11 "deploy readiness")
 
@@ -8,7 +8,7 @@ Scope:
 - The *Backend & Frontend Architecture Spec* (.docx, 28 Sept 2026).
 - The M8ven Trust Index listing and notification email (29 Sept / 2 Oct 2026).
 
-The diagrams are in [System Architecture](../gist/omni-io-architecture.md), the public gist document. This review is the internal companion to it and is not part of the gist.
+The diagrams are in [System Architecture](../gist/omnisupport-architecture.md), the public gist document. This review is the internal companion to it and is not part of the gist.
 
 ---
 
@@ -77,7 +77,7 @@ Severity: 🔴 must fix before production · 🟠 fix soon · 🟡 improvement �
 | O2 | 🔴 | **The security fixes are unreleased.** The Google account-takeover fix, internal-FAQ exposure fix and embedding-timeout fix sit under `[Unreleased]`, while the latest tag is `v1.0.0` | Cut `v1.1.0` and deploy from the tag, not from `main` |
 | O3 | 🔴 | **No error tracking or alerting.** Logs go to stdout only, and nothing pages anyone | Sentry (or similar) on the API and worker, an external uptime check on `/health`, and alerts on 5xx rate and `/health` ≠ `ok` |
 | O4 | 🟠 | **No tier-mix metrics.** A rising Tier 2/3 share is the leading indicator of a provider or content problem, but today it is only visible in the audit UI | Export tier counts and per-step latency (OpenTelemetry → Grafana or similar). Alert when the Tier 2+3 share is above its baseline |
-| O5 | 🟠 | **Images are built on the production host** (`docker compose up --build`). That is slow, can run out of memory on small VMs, and isn't reproducible | Publish `omniio-api` and `omniio-web` to GHCR on tag push. Compose then pulls a pinned version |
+| O5 | 🟠 | **Images are built on the production host** (`docker compose up --build`). That is slow, can run out of memory on small VMs, and isn't reproducible | Publish `omnisupport-api` and `omnisupport-web` to GHCR on tag push. Compose then pulls a pinned version |
 | O6 | 🟠 | **Caddy sets no Content-Security-Policy** for the console | Add a strict same-origin CSP for the console (it never calls Gemini from the browser). Give the hosted widget page its own policy |
 | O7 | 🟠 | **AI data terms.** Customer documents and questions go to Gemini | Use a paid-tier Gemini key, whose terms exclude using data for training, and say so in the privacy notice and DPA |
 | O8 | 🟡 | **No email verification.** It is on the roadmap. Invite-only sign-up (`ALLOW_SIGNUP=false`) is the right launch posture until then | Keep `ALLOW_SIGNUP=false` in production |
@@ -89,7 +89,7 @@ Severity: 🔴 must fix before production · 🟠 fix soon · 🟡 improvement �
 
 ### What it is
 
-M8ven is a third-party directory that crawls public GitHub repos containing MCP servers, statically scans them, and publishes a trust grade. It listed `omni-io` automatically. Nothing you did triggered it, and the email says plainly that claiming is optional. I couldn't open m8ven.ai from the review environment (outbound access was blocked), so this assessment relies on your screenshots and the email.
+M8ven is a third-party directory that crawls public GitHub repos containing MCP servers, statically scans them, and publishes a trust grade. It listed `omnisupport` automatically. Nothing you did triggered it, and the email says plainly that claiming is optional. I couldn't open m8ven.ai from the review environment (outbound access was blocked), so this assessment relies on your screenshots and the email.
 
 ### What the listing says, and whether it is right
 
@@ -110,7 +110,7 @@ M8ven is a third-party directory that crawls public GitHub repos containing MCP 
 2. **Claim the listing.** It is free and verifies with an email from the repo's git history. The benefit is that you hear first about any security finding on your own project. Before you claim, check that the link goes to `m8ven.ai`, and never enter a password there.
 3. **Dispute the dependency finding** with the `npm view` evidence.
 4. **Badge: wait.** A visible **"C"** on a portfolio README is a weak signal to a recruiter skimming for 7 seconds. Add the badge only once the grade improves, or use `?variant=verified`, which shows verification without the letter grade.
-5. **Connect Live (GitHub App): optional.** If you do, grant it **only** the `omni-io` repository, not "All repositories". Read-only access is acceptable, and it keeps the listing in sync with what you ship.
+5. **Connect Live (GitHub App): optional.** If you do, grant it **only** the `omnisupport` repository, not "All repositories". Read-only access is acceptable, and it keeps the listing in sync with what you ship.
 
 ---
 
@@ -131,7 +131,7 @@ flowchart LR
 - [x] Add MCP tool annotations, an empty schema on `list_workspaces`, and `mcp.tools.spec.ts` (C1–C3)
 - [ ] Run `npm test` + `npm run test:e2e` on Node 24 and confirm CI is green on `main`
 - [x] Prepare **`v1.1.0`**: changelog, version bump and [release notes](../releases/v1.1.0.md). Tag it after merge (O2)
-- [ ] Add a CI job that publishes `ghcr.io/jawadulhadi/omniio-api:<tag>` and `omniio-web:<tag>` on tag push (O5)
+- [ ] Add a CI job that publishes `ghcr.io/jawadulhadi/omnisupport-api:<tag>` and `omnisupport-web:<tag>` on tag push (O5)
 - [ ] Add a CSP header to the Caddyfile (O6)
 
 ### Phase 1 — Infrastructure (days 3–5)

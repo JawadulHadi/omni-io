@@ -18,8 +18,8 @@ jobs:
       PORT: "3000"
 
       # --- Database ---
-      DATABASE_URL: postgres://omniio_app:omniio_app@localhost:5432/omniio
-      DATABASE_MIGRATOR_URL: postgres://omniio:omniio@localhost:5432/omniio
+      DATABASE_URL: postgres://omnisupport_app:omnisupport_app@localhost:5432/omnisupport
+      DATABASE_MIGRATOR_URL: postgres://omnisupport:omnisupport@localhost:5432/omnisupport
       REDIS_URL: redis://localhost:6379
       DB_STATEMENT_TIMEOUT_MS: "30000"
 

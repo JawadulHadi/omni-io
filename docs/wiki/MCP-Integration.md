@@ -1,6 +1,6 @@
 # MCP integration
 
-Omni.io exposes its knowledge base to AI assistants over the Model Context Protocol, using Streamable HTTP in stateless mode.
+OmniSupport exposes its knowledge base to AI assistants over the Model Context Protocol, using Streamable HTTP in stateless mode.
 
 ## Connect a client
 
@@ -12,7 +12,7 @@ For example, a client that takes a JSON config:
 ```json
 {
   "mcpServers": {
-    "omniio": {
+    "omnisupport": {
       "type": "http",
       "url": "https://support.example.com/mcp",
       "headers": { "Authorization": "Bearer omni_pat_..." }

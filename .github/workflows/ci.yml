@@ -24,18 +24,18 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_USER: omniio
-          POSTGRES_PASSWORD: omniio
-          POSTGRES_DB: omniio
+          POSTGRES_USER: omnisupport
+          POSTGRES_PASSWORD: omnisupport
+          POSTGRES_DB: omnisupport
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U omniio -d omniio"
+          --health-cmd "pg_isready -U omnisupport -d omnisupport"
           --health-interval 2s
           --health-timeout 3s
           --health-retries 30
     env:
-      DATABASE_MIGRATOR_URL: postgres://omniio:omniio@localhost:5432/omniio
-      TEST_DATABASE_URL: postgres://omniio_app:omniio_app@localhost:5432/omniio
+      DATABASE_MIGRATOR_URL: postgres://omnisupport:omnisupport@localhost:5432/omnisupport
+      TEST_DATABASE_URL: postgres://omnisupport_app:omnisupport_app@localhost:5432/omnisupport
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -52,7 +52,7 @@ jobs:
         run: psql "$DATABASE_MIGRATOR_URL" -v ON_ERROR_STOP=1 -f docker/initdb/01-app-role.sql
       - name: Apply migrations as the schema owner
         run: npm run migrate
-      - name: Row-level security integration tests (as omniio_app)
+      - name: Row-level security integration tests (as omnisupport_app)
         run: npm run test:e2e -- --ci
 
   frontend:
@@ -79,11 +79,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Backend image (API, worker, migrations)
-        run: docker build -f deploy/api.Dockerfile -t omniio-api:ci .
+        run: docker build -f deploy/api.Dockerfile -t omnisupport-api:ci .
       - name: Web image (console + Caddy)
-        run: docker build -f deploy/web.Dockerfile -t omniio-web:ci .
+        run: docker build -f deploy/web.Dockerfile -t omnisupport-web:ci .
       - name: Single-container image (Render)
-        run: docker build -f deploy/render.Dockerfile -t omniio-render:ci .
+        run: docker build -f deploy/render.Dockerfile -t omnisupport-render:ci .
       - name: Shell scripts pass ShellCheck
         run: shellcheck deploy/install.sh deploy/render-start.sh deploy/initdb/01-app-role.sh docs/maintainers/publish-wiki.sh
       - name: Compose file is valid

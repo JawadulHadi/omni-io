@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Omni.io are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to OmniSupport are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
@@ -59,7 +59,7 @@ Deployment hardening and security fixes. The build is green again on the upgrade
 - Migration `0004_hardening.sql`, with integration tests for invitations, the vector-search fallback and retention.
 - **MCP tool metadata.** Every tool now declares a `title`, an input schema and all four annotation hints (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`). `ask_question` is marked as not read-only and open-world, because it writes an audit row, spends the model-call budget and calls the provider. `mcp.tools.spec.ts` exercises all four tools through a real MCP client.
 - **Documentation.**
-  - An [architecture document](docs/gist/omni-io-architecture.md) with 14 Mermaid diagrams, ready to publish as a GitHub gist.
+  - An [architecture document](docs/gist/omnisupport-architecture.md) with 14 Mermaid diagrams, ready to publish as a GitHub gist.
   - A [production-readiness review](docs/reviews/2026-10-02-production-readiness-review.md) with a phased plan to go live.
   - [Wiki pages](docs/wiki/) and a script to publish them.
   - [Repository settings](docs/maintainers/repository-settings.md): description, topics, the release process and security settings.
@@ -93,7 +93,7 @@ The first stable release: the admin console, the embeddable widget, documentatio
 - One shared `ingestionProgress` subscription drives live progress across screens.
 - **Embeddable widget**: a standalone IIFE bundle (`dist/widget.js`) rendered in a Shadow DOM, with absolute API URLs and states for loading, rate limiting and a rotated key. It stays invisible if the key is invalid at load.
 - Hosted full-page chat at `/w/:key`.
-- The Omni.io brand mark, wordmarks and favicon.
+- The OmniSupport brand mark, wordmarks and favicon.
 - Documentation:
   - revised architecture spec
   - resilience-ladder and multi-tenancy deep dives
@@ -124,7 +124,7 @@ The hardened backend. The scaffold now builds, migrates and boots, tenant isolat
 
 ### Added
 
-- `omniio_app` database role (not the owner, not a superuser, `NOBYPASSRLS`) and `DbService`, which runs one short tenant transaction per unit of work and fails closed without a tenant.
+- `omnisupport_app` database role (not the owner, not a superuser, `NOBYPASSRLS`) and `DbService`, which runs one short tenant transaction per unit of work and fails closed without a tenant.
 - An AsyncLocalStorage `TenantContext`, filled by `AuthGuard` or entered explicitly with `withWorkspace()`.
 - `SECURITY DEFINER` lookups: `auth_find_user`, `user_workspaces`, `workspace_role`, `resolve_widget_key`.
 - Column-level grants on `users`, so the app can't read `password_hash` directly.
@@ -168,7 +168,7 @@ The hardened backend. The scaffold now builds, migrates and boots, tenant isolat
 ### Changed
 
 - **Breaking:** Drizzle replaced by plain SQL migrations in `backend/migrations/`, applied as `DATABASE_MIGRATOR_URL`.
-- **Breaking:** `DATABASE_URL` must be the `omniio_app` role.
+- **Breaking:** `DATABASE_URL` must be the `omnisupport_app` role.
 - **Breaking:** the widget config endpoint moved from `GET /w/:key` to `GET /w/:key/config`.
 - Backend modules reorganised into NestJS feature modules; TypeScript uses `node16` module resolution.
 - FAQ matching moved into SQL, with whole-word and phrase keywords normalized on write.

@@ -4,7 +4,7 @@
 - **Scope:** [v0.1.0](https://github.com/JawadulHadi/omnisupport/releases/tag/v0.1.0), the scaffold generated from the architecture spec, and the spec itself.
 - **Outcome:** 35 implementation findings and 12 spec findings. All implementation findings were fixed in v0.2.0 (backend) and v1.0.0 (console, widget). Spec findings were fixed in the v1.0.0 revision of [ARCHITECTURE.md](../ARCHITECTURE.md).
 
-This review is published on purpose. Omni.io's case study is about designing for failure, and the scaffold's gaps are a good record of how a plausible-looking AI system can be quietly broken.
+This review is published on purpose. OmniSupport's case study is about designing for failure, and the scaffold's gaps are a good record of how a plausible-looking AI system can be quietly broken.
 
 **How it was checked:** every source file was read. `tsc --noEmit` failed on the backend. `drizzle-kit push:pg` refused to run (the command is deprecated). The `''::uuid` behaviour was reproduced against Postgres 16.
 

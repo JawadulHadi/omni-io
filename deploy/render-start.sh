@@ -4,18 +4,18 @@
 # in-process).
 #
 #   DATABASE_MIGRATOR_URL  the database owner's connection string (Neon: the direct one)
-#   APP_DB_PASSWORD        any long random string: migrations give omniio_app this login
+#   APP_DB_PASSWORD        any long random string: migrations give omnisupport_app this login
 #   REDIS_URL, JWT_SECRET  as usual; GEMINI_API_KEY optional
 set -eu
 
 : "${DATABASE_MIGRATOR_URL:?set DATABASE_MIGRATOR_URL to the database owner connection string}"
 : "${APP_DB_PASSWORD:?set APP_DB_PASSWORD to a long random string}"
 
-# The app connects as omniio_app (row-level security applies to it), on the same host.
+# The app connects as omnisupport_app (row-level security applies to it), on the same host.
 if [ -z "${DATABASE_URL:-}" ]; then
   DATABASE_URL=$(node -e '
     const url = new URL(process.env.DATABASE_MIGRATOR_URL);
-    url.username = "omniio_app";
+    url.username = "omnisupport_app";
     url.password = process.env.APP_DB_PASSWORD;
     console.log(url.href);')
   export DATABASE_URL

@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 
-/** The Omni.io mark: three rungs, widest first — the ladder degrading gracefully. */
+/** The OmniSupport mark: three rungs, widest first — the ladder degrading gracefully. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={cn('size-7 shrink-0', className)} aria-hidden>

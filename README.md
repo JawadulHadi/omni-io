@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
-    <img alt="Omni.io" src="docs/assets/wordmark-light.svg" width="300">
+    <img alt="OmniSupport" src="docs/assets/wordmark-light.svg" width="300">
   </picture>
 </p>
 
@@ -36,16 +36,16 @@
 </a>
 </p>
 <p align="center">
-  <img src="docs/assets/screenshots/playground.png" alt="The Omni.io playground: a Tier 1 answer with a verified citation and its decision trace" width="880">
+  <img src="docs/assets/screenshots/playground.png" alt="The OmniSupport playground: a Tier 1 answer with a verified citation and its decision trace" width="880">
 </p>
 
 ---
 
-## Why Omni.io
+## Why OmniSupport
 
 Most RAG demos have one mode: working. When the embedding API is down, the model times out, or it cites a passage it never saw, the customer gets an error or a confident fabrication.
 
-Omni.io is built the other way round:
+OmniSupport is built the other way round:
 
 - **Every question gets an answer.** A cited AI answer if it can be trusted; otherwise the most relevant excerpts verbatim; otherwise a deterministic FAQ or a human hand-off. The ladder is one method, and it never throws.
 - **Every answer explains itself.** Each rung the ladder tried, why it moved on, what it cost and how long it took is stored in the audit log and shown to support staff.
@@ -94,8 +94,8 @@ flowchart LR
   M["AI assistants"] -- "MCP /mcp" --> API
   API["NestJS API<br/>guards · ladder · DbService"] -- "ids only" --> Q[("Redis · BullMQ")]
   Q --> WK["Ingestion worker"]
-  API -- "omniio_app · RLS" --> PG[("Postgres 16 + pgvector")]
-  WK -- "omniio_app · RLS" --> PG
+  API -- "omnisupport_app · RLS" --> PG[("Postgres 16 + pgvector")]
+  WK -- "omnisupport_app · RLS" --> PG
   API & WK -- "embed · generate" --> G["Gemini"]
 ```
 
@@ -119,10 +119,10 @@ git clone https://github.com/JawadulHadi/omnisupport.git && cd omnisupport
 
 cd backend
 cp .env.example .env               # works as-is: AI_PROVIDER=fake needs no key
-docker compose up -d --wait        # Postgres + pgvector, Redis, the omniio_app role
+docker compose up -d --wait        # Postgres + pgvector, Redis, the omnisupport_app role
 npm ci
 npm run migrate                    # applies migrations/*.sql as the schema owner
-npm run seed                       # demo@omniio.dev / demo-password-123
+npm run seed                       # demo@omnisupport.dev / demo-password-123
 npm run start:dev                  # API    → http://localhost:3000/graphql
 npm run worker:dev                 # worker (in a second terminal)
 
@@ -157,7 +157,7 @@ curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omnisupport/main/deploy
 ```sh
 cd backend
 npm test            # 81 unit tests: every ladder branch, breakers, grounding, chunking, auth guard, prompt hygiene, MCP tools
-npm run test:e2e    # 16 tests against the real Postgres, as omniio_app: RLS, invite links, vector-search fallback, retention
+npm run test:e2e    # 16 tests against the real Postgres, as omnisupport_app: RLS, invite links, vector-search fallback, retention
 cd ../frontend
 npm run build       # typecheck + console + standalone widget.js
 ```
@@ -174,7 +174,7 @@ CI runs all of this on every push, against `pgvector/pgvector:pg16`, and builds 
 | [API reference](docs/api.md) | REST, GraphQL operations and roles, MCP tools, rate limits |
 | [Deployment](docs/deployment.md) | One-command Docker Compose deploy, topology, database roles, configuration checklist, operations |
 | [ADRs](docs/adr/) | Eight architecture decision records |
-| [Architecture diagrams](docs/gist/omni-io-architecture.md) | Context, containers, request pipeline, ladder, sequences, ER model, isolation layers, deployment |
+| [Architecture diagrams](docs/gist/omnisupport-architecture.md) | Context, containers, request pipeline, ladder, sequences, ER model, isolation layers, deployment |
 | [Production-readiness review](docs/reviews/2026-10-02-production-readiness-review.md) | Oct 2026 review findings, M8ven listing assessment, phased go-live plan |
 | [Scaffold review](docs/reviews/2026-09-29-scaffold-review.md) | The 47 findings that took v0.1.0 to v1.0.0 |
 | [Changelog](CHANGELOG.md) | Every release, following Keep a Changelog |

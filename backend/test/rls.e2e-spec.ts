@@ -1,6 +1,6 @@
 /**
  * Proves tenant isolation is enforced by Postgres itself, through the same
- * DbService the app uses, connected as the same `omniio_app` role.
+ * DbService the app uses, connected as the same `omnisupport_app` role.
  *
  *   npm run migrate && npm run test:e2e
  *

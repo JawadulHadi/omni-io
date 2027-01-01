@@ -3,7 +3,7 @@
 ## One server, one command
 
 ```sh
-git clone https://github.com/JawadulHadi/omnisupport.git && cd omni-io/deploy
+git clone https://github.com/JawadulHadi/omnisupport.git && cd omnisupport/deploy
 cp .env.example .env     # DOMAIN, POSTGRES_PASSWORD, APP_DB_PASSWORD, JWT_SECRET, GEMINI_API_KEY
 docker compose up -d --build
 ```

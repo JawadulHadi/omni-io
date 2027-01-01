@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to Omni.io.
+description: Suggest an improvement to OmniSupport.
 labels: [enhancement]
 body:
   - type: textarea
@@ -17,7 +17,7 @@ body:
     id: failure-modes
     attributes:
       label: How should it fail?
-      description: Omni.io degrades instead of erroring. What should happen when this feature's dependencies are down?
+      description: OmniSupport degrades instead of erroring. What should happen when this feature's dependencies are down?
   - type: textarea
     id: alternatives
     attributes:

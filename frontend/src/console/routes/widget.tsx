@@ -42,7 +42,7 @@ function EmbedCard({ config, canEdit }: { config: WidgetConfig; canEdit: boolean
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const apiBase = API_BASE || window.location.origin;
-  const snippet = `<script src="${window.location.origin}/widget.js" data-omniio-key="${config.widgetKey}" data-api-base="${apiBase}" async></script>`;
+  const snippet = `<script src="${window.location.origin}/widget.js" data-omnisupport-key="${config.widgetKey}" data-api-base="${apiBase}" async></script>`;
 
   async function onRotate() {
     const ok = window.confirm('Rotate the widget key?\n\nEvery page embedding the current key stops working immediately until you update the snippet. Console sessions are unaffected.');
