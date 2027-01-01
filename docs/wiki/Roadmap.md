@@ -2,7 +2,7 @@
 
 ## Path to production
 
-These phases come from the [production-readiness review](https://github.com/JawadulHadi/omni-io/blob/main/docs/reviews/2026-10-02-production-readiness-review.md#5-path-to-production):
+These phases come from the [production-readiness review](https://github.com/JawadulHadi/omnisupport/blob/main/docs/reviews/2026-10-02-production-readiness-review.md#5-path-to-production):
 
 1. **Release hygiene:** tag v1.1.0, publish images to GHCR, add a CSP header.
 2. **Infrastructure:** a VM, a domain, secrets, a paid-tier model key, nightly off-host backups with a tested restore.
@@ -19,4 +19,4 @@ These phases come from the [production-readiness review](https://github.com/Jawa
 - GraphQL codegen for console types
 - An S3/GCS driver for `BlobStorage`
 
-Tracked in [CHANGELOG.md → Unreleased](https://github.com/JawadulHadi/omni-io/blob/main/CHANGELOG.md#unreleased).
+Tracked in [CHANGELOG.md → Unreleased](https://github.com/JawadulHadi/omnisupport/blob/main/CHANGELOG.md#unreleased).

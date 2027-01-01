@@ -1,6 +1,6 @@
 # Architecture
 
-The full document, with 14 diagrams, is **[System Architecture](https://github.com/JawadulHadi/omni-io/blob/main/docs/gist/omni-io-architecture.md)**. It covers system context, runtime containers, the module map, the request pipeline, the ladder, sequence diagrams, the data model, isolation layers and deployment.
+The full document, with 14 diagrams, is **[System Architecture](https://github.com/JawadulHadi/omnisupport/blob/main/docs/gist/omni-io-architecture.md)**. It covers system context, runtime containers, the module map, the request pipeline, the ladder, sequence diagrams, the data model, isolation layers and deployment.
 
 ```mermaid
 flowchart LR
@@ -21,4 +21,4 @@ flowchart LR
 - **Model output is untrusted.** It must be schema-valid JSON, may cite only passages it was sent, and must be grounded in them.
 - **Plain SQL migrations.** RLS policies, `SECURITY DEFINER` functions and pgvector settings are first-class SQL.
 
-Each decision has an ADR in [`docs/adr/`](https://github.com/JawadulHadi/omni-io/tree/main/docs/adr). The longer write-up is [`docs/ARCHITECTURE.md`](https://github.com/JawadulHadi/omni-io/blob/main/docs/ARCHITECTURE.md).
+Each decision has an ADR in [`docs/adr/`](https://github.com/JawadulHadi/omnisupport/tree/main/docs/adr). The longer write-up is [`docs/ARCHITECTURE.md`](https://github.com/JawadulHadi/omnisupport/blob/main/docs/ARCHITECTURE.md).

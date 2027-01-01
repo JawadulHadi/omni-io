@@ -4,7 +4,7 @@
 
 Jawad Ul Hadi - Backend Lead & Architect - October 2026 - v1.0.0 + unreleased deployment hardening
 
-Source: [github.com/JawadulHadi/omni-io](https://github.com/JawadulHadi/omni-io) - Case study: *Designing for AI Failure* - [ADRs](https://github.com/JawadulHadi/omni-io/tree/main/docs/adr)
+Source: [github.com/JawadulHadi/omnisupport](https://github.com/JawadulHadi/omnisupport) - Case study: *Designing for AI Failure* - [ADRs](https://github.com/JawadulHadi/omnisupport/tree/main/docs/adr)
 
 ---
 
@@ -660,15 +660,15 @@ flowchart TB
 
 | ADR | Decision |
 | --- | --- |
-| [0001](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0001-tenant-isolation-in-postgres.md) | Tenant isolation in Postgres, not application code |
-| [0002](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0002-short-tenant-transactions.md) | One short tenant transaction per unit of work |
-| [0003](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0003-plain-sql-migrations.md) | Plain SQL migrations instead of an ORM |
-| [0004](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0004-sync-answers-queued-ingestion.md) | Synchronous answers, queued ingestion |
-| [0005](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0005-model-output-is-untrusted.md) | Model output is untrusted input |
-| [0006](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0006-rotating-refresh-tokens.md) | Rotating refresh tokens with reuse detection |
-| [0007](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0007-urql-and-a-separate-widget-bundle.md) | urql and a separate widget bundle |
-| [0008](https://github.com/JawadulHadi/omni-io/blob/main/docs/adr/0008-mcp-streamable-http.md) | MCP over Streamable HTTP, stateless, under the caller's scope |
+| [0001](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0001-tenant-isolation-in-postgres.md) | Tenant isolation in Postgres, not application code |
+| [0002](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0002-short-tenant-transactions.md) | One short tenant transaction per unit of work |
+| [0003](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0003-plain-sql-migrations.md) | Plain SQL migrations instead of an ORM |
+| [0004](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0004-sync-answers-queued-ingestion.md) | Synchronous answers, queued ingestion |
+| [0005](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0005-model-output-is-untrusted.md) | Model output is untrusted input |
+| [0006](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0006-rotating-refresh-tokens.md) | Rotating refresh tokens with reuse detection |
+| [0007](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0007-urql-and-a-separate-widget-bundle.md) | urql and a separate widget bundle |
+| [0008](https://github.com/JawadulHadi/omnisupport/blob/main/docs/adr/0008-mcp-streamable-http.md) | MCP over Streamable HTTP, stateless, under the caller's scope |
 
 ---
 
-*Source code, ADRs and full documentation: [github.com/JawadulHadi/omni-io](https://github.com/JawadulHadi/omni-io).*
+*Source code, ADRs and full documentation: [github.com/JawadulHadi/omnisupport](https://github.com/JawadulHadi/omnisupport).*

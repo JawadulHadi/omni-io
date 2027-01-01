@@ -14,7 +14,7 @@ Some project metadata lives in GitHub's settings rather than in files, so a pull
 GitHub allows 20 topics, and this list uses all 20. They are chosen to match what recruiters and developers search for: the stack (NestJS, PostgreSQL, pgvector, GraphQL), the AI terms (RAG, LLM, MCP) and the design story (resilience, row-level security, multi-tenancy).
 
 ```sh
-gh repo edit JawadulHadi/omni-io \
+gh repo edit JawadulHadi/omnisupport \
   --description "AI customer support that degrades gracefully instead of failing. Multi-tenant RAG on NestJS, PostgreSQL RLS + pgvector, BullMQ, Gemini and React: every answer cited, traced and tenant-isolated." \
   --add-topic nestjs,typescript,postgresql,pgvector,row-level-security,rag,llm,gemini,bullmq,redis \
   --add-topic graphql,react,multi-tenant,mcp,model-context-protocol,ai-customer-support,resilience,circuit-breaker,vector-search,docker \

@@ -18,4 +18,4 @@ Each dependency has its own timeout and circuit breaker: 5 consecutive failures 
 
 Every outcome records a reason, such as `tier1_timeout`, `tier1_invalid_citation`, `tier1_ungrounded`, `tier1_budget_exhausted`, `retrieval_circuit_open` or `no_relevant_context`. A rising Tier 2 or Tier 3 share is the earliest warning of a provider outage or a content gap.
 
-Details: [`docs/resilience-ladder.md`](https://github.com/JawadulHadi/omni-io/blob/main/docs/resilience-ladder.md).
+Details: [`docs/resilience-ladder.md`](https://github.com/JawadulHadi/omnisupport/blob/main/docs/resilience-ladder.md).

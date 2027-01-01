@@ -4,7 +4,7 @@ Review date: 2 October 2026 · Reviewed at commit `c1e1f77` (`main`, after PR #1
 
 Scope:
 
-- The repository [JawadulHadi/omni-io](https://github.com/JawadulHadi/omni-io).
+- The repository [JawadulHadi/omnisupport](https://github.com/JawadulHadi/omnisupport).
 - The *Backend & Frontend Architecture Spec* (.docx, 28 Sept 2026).
 - The M8ven Trust Index listing and notification email (29 Sept / 2 Oct 2026).
 

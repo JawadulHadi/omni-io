@@ -1,7 +1,7 @@
 # Review of the v0.1.0 scaffold
 
 - **Date:** 2026-09-29
-- **Scope:** [v0.1.0](https://github.com/JawadulHadi/omni-io/releases/tag/v0.1.0), the scaffold generated from the architecture spec, and the spec itself.
+- **Scope:** [v0.1.0](https://github.com/JawadulHadi/omnisupport/releases/tag/v0.1.0), the scaffold generated from the architecture spec, and the spec itself.
 - **Outcome:** 35 implementation findings and 12 spec findings. All implementation findings were fixed in v0.2.0 (backend) and v1.0.0 (console, widget). Spec findings were fixed in the v1.0.0 revision of [ARCHITECTURE.md](../ARCHITECTURE.md).
 
 This review is published on purpose. Omni.io's case study is about designing for failure, and the scaffold's gaps are a good record of how a plausible-looking AI system can be quietly broken.

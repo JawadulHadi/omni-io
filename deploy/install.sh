@@ -4,13 +4,13 @@
 # 443 in the host firewall, writes deploy/.env with fresh secrets, and starts the
 # whole stack behind Caddy, which gets the HTTPS certificate for --domain.
 #
-#   curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omni-io/main/deploy/install.sh \
+#   curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omnisupport/main/deploy/install.sh \
 #     | sudo bash -s -- --domain support.duckdns.org
 #
 # Run it again to upgrade: it pulls the latest code and rebuilds, keeping .env and data.
 set -euo pipefail
 
-REPO=https://github.com/JawadulHadi/omni-io.git
+REPO=https://github.com/JawadulHadi/omnisupport.git
 REF=main
 DIR=/opt/omni-io
 DOMAIN=

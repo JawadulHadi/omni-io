@@ -61,6 +61,6 @@ CI runs the same checks. The RLS suite (`test:e2e`) needs the Docker database wi
 
 ## Reporting bugs and requesting features
 
-Use the [issue templates](https://github.com/JawadulHadi/omni-io/issues/new/choose). **Security issues:** don't open an issue — see [SECURITY.md](SECURITY.md).
+Use the [issue templates](https://github.com/JawadulHadi/omnisupport/issues/new/choose). **Security issues:** don't open an issue — see [SECURITY.md](SECURITY.md).
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).

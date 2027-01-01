@@ -62,7 +62,7 @@ SSH into the VM, then:
 
 ```sh
 ssh ubuntu@<public-ip>
-curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omni-io/main/deploy/install.sh \
+curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omnisupport/main/deploy/install.sh \
   | sudo bash -s -- --domain acme-support.duckdns.org
 ```
 

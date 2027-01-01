@@ -10,7 +10,7 @@ On a fresh Ubuntu or Debian server, [`deploy/install.sh`](../deploy/install.sh) 
 2. Install Docker with the Compose plugin, then:
 
    ```sh
-   git clone https://github.com/JawadulHadi/omni-io.git && cd omni-io/deploy
+   git clone https://github.com/JawadulHadi/omnisupport.git && cd omni-io/deploy
    cp .env.example .env
    # Fill in DOMAIN, the two database passwords, JWT_SECRET, and GEMINI_API_KEY (or AI_PROVIDER=fake).
    docker compose up -d --build

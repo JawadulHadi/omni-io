@@ -13,7 +13,7 @@ Only the latest minor release gets security fixes.
 
 ## Reporting a vulnerability
 
-**Please don't open a public issue.** Report privately through GitHub: **Security → Report a vulnerability** on [this repository](https://github.com/JawadulHadi/omni-io/security/advisories/new).
+**Please don't open a public issue.** Report privately through GitHub: **Security → Report a vulnerability** on [this repository](https://github.com/JawadulHadi/omnisupport/security/advisories/new).
 
 Please include the affected version or commit, reproduction steps, and the impact you expect. You'll get an acknowledgement within 3 business days and an assessment within 10. Fixes are released as patch versions and credited in the advisory unless you prefer otherwise.
 

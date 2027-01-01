@@ -24,6 +24,6 @@
 
 ## Reporting a vulnerability
 
-Report privately through [GitHub security advisories](https://github.com/JawadulHadi/omni-io/security/advisories/new). See [SECURITY.md](https://github.com/JawadulHadi/omni-io/blob/main/SECURITY.md) for scope and response times.
+Report privately through [GitHub security advisories](https://github.com/JawadulHadi/omnisupport/security/advisories/new). See [SECURITY.md](https://github.com/JawadulHadi/omnisupport/blob/main/SECURITY.md) for scope and response times.
 
-Deep dive: [`docs/multi-tenancy.md`](https://github.com/JawadulHadi/omni-io/blob/main/docs/multi-tenancy.md).
+Deep dive: [`docs/multi-tenancy.md`](https://github.com/JawadulHadi/omnisupport/blob/main/docs/multi-tenancy.md).

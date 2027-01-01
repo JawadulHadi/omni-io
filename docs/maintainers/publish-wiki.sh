@@ -12,7 +12,7 @@
 set -euo pipefail
 
 repo_root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-wiki_url="${WIKI_URL:-https://github.com/JawadulHadi/omni-io.wiki.git}"
+wiki_url="${WIKI_URL:-https://github.com/JawadulHadi/omnisupport.wiki.git}"
 token="${WIKI_TOKEN:-${GITHUB_TOKEN:-}}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work" "$work.err"' EXIT

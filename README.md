@@ -13,8 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/JawadulHadi/omni-io/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JawadulHadi/omni-io/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/JawadulHadi/omni-io/releases"><img alt="Release" src="https://img.shields.io/github/v/release/JawadulHadi/omni-io?sort=semver&color=10b981"></a>
+  <a href="https://github.com/JawadulHadi/omnisupport/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/JawadulHadi/omnisupport/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/JawadulHadi/omnisupport/releases"><img alt="Release" src="https://img.shields.io/github/v/release/JawadulHadi/omnisupport?sort=semver&color=10b981"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0f172a"></a>
   <img alt="Node 24 LTS" src="https://img.shields.io/badge/node-24_LTS-339933?logo=nodedotjs&logoColor=white">
   <img alt="NestJS" src="https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs&logoColor=white">
@@ -115,7 +115,7 @@ The full design and its trade-offs: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.m
 Requires Node 24 LTS and Docker. The app itself runs on Node 22.12+; the unit tests need 24.9+.
 
 ```sh
-git clone https://github.com/JawadulHadi/omni-io.git && cd omni-io
+git clone https://github.com/JawadulHadi/omnisupport.git && cd omnisupport
 
 cd backend
 cp .env.example .env               # works as-is: AI_PROVIDER=fake needs no key
@@ -147,7 +147,7 @@ docker compose up -d --build       # migrations run first; then https://<DOMAIN>
 On a fresh Ubuntu server, one command does all of it, including Docker and the firewall:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omni-io/main/deploy/install.sh | sudo bash -s -- --domain <your-hostname>
+curl -fsSL https://raw.githubusercontent.com/JawadulHadi/omnisupport/main/deploy/install.sh | sudo bash -s -- --domain <your-hostname>
 ```
 
 **Free hosting, no credit card:** Render + Neon + Redis Cloud, with a one-click Blueprint ([`render.yaml`](render.yaml)): **[docs/deploy-render-free.md](docs/deploy-render-free.md)**. With a card for verification, an Oracle Cloud Always Free VM runs the full stack without sleeping: **[docs/deploy-oracle-free.md](docs/deploy-oracle-free.md)**. Container platforms and managed databases, the configuration checklist and operations: **[docs/deployment.md](docs/deployment.md)**.
@@ -178,7 +178,7 @@ CI runs all of this on every push, against `pgvector/pgvector:pg16`, and builds 
 | [Production-readiness review](docs/reviews/2026-10-02-production-readiness-review.md) | Oct 2026 review findings, M8ven listing assessment, phased go-live plan |
 | [Scaffold review](docs/reviews/2026-09-29-scaffold-review.md) | The 47 findings that took v0.1.0 to v1.0.0 |
 | [Changelog](CHANGELOG.md) | Every release, following Keep a Changelog |
-| [Wiki](https://github.com/JawadulHadi/omni-io/wiki) | Getting started, MCP integration, troubleshooting, release process (source: [docs/wiki](docs/wiki/)) |
+| [Wiki](https://github.com/JawadulHadi/omnisupport/wiki) | Getting started, MCP integration, troubleshooting, release process (source: [docs/wiki](docs/wiki/)) |
 | [Security policy](SECURITY.md) | Supported versions, private reporting, scope, deployment hardening checklist |
 
 ## Roadmap

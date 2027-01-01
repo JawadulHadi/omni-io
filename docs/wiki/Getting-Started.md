@@ -3,7 +3,7 @@
 You need **Node 24 LTS** and **Docker**. The app runs on Node 22.12+, but the unit tests need 24.9+.
 
 ```json
-git clone https://github.com/JawadulHadi/omni-io.git && cd omni-io
+git clone https://github.com/JawadulHadi/omnisupport.git && cd omnisupport
 
 cd backend
 cp .env.example .env               # AI_PROVIDER=fake: no API key needed
@@ -21,7 +21,7 @@ npm ci && npm run dev              # console → http://localhost:5173
 ## A five-minute tour
 
 1. Sign in as `demo@omniio.dev` / `demo-password-123`.
-2. **Documents:** upload the files in [`samples/`](https://github.com/JawadulHadi/omni-io/tree/main/samples) and watch the ingestion progress live.
+2. **Documents:** upload the files in [`samples/`](https://github.com/JawadulHadi/omnisupport/tree/main/samples) and watch the ingestion progress live.
 3. **Playground:** ask one of the sample questions. You get a Tier 1 answer with verified citations and the full decision trace.
 4. Force a failure by adding a marker to the question. The answer drops to Tier 2 instead of failing:
    - `[fail:timeout]`

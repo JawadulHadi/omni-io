@@ -1,1 +1,1 @@
-Omni.io · [MIT licence](https://github.com/JawadulHadi/omni-io/blob/main/LICENSE) · [Security policy](https://github.com/JawadulHadi/omni-io/blob/main/SECURITY.md) · [Changelog](https://github.com/JawadulHadi/omni-io/blob/main/CHANGELOG.md) · Built by Jawad Ul Hadi
+Omni.io · [MIT licence](https://github.com/JawadulHadi/omnisupport/blob/main/LICENSE) · [Security policy](https://github.com/JawadulHadi/omnisupport/blob/main/SECURITY.md) · [Changelog](https://github.com/JawadulHadi/omnisupport/blob/main/CHANGELOG.md) · Built by Jawad Ul Hadi

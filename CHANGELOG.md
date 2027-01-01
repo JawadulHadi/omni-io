@@ -176,7 +176,7 @@ The hardened backend. The scaffold now builds, migrates and boots, tenant isolat
 
 ### Fixed
 
-- Everything listed as "Fixed in 0.2.0" in [the scaffold review](https://github.com/JawadulHadi/omni-io/blob/main/docs/reviews/2026-09-29-scaffold-review.md). Most notably:
+- Everything listed as "Fixed in 0.2.0" in [the scaffold review](https://github.com/JawadulHadi/omnisupport/blob/main/docs/reviews/2026-09-29-scaffold-review.md). Most notably:
   - RLS was bypassed (superuser connection, lost `set_config`, the `''::uuid` error on reused connections).
   - Every question returned a 500.
   - Refresh tokens worked as access tokens.
@@ -201,10 +201,10 @@ The hardened backend. The scaffold now builds, migrates and boots, tenant isolat
 
 ### Known issues
 
-- It does not build, migrate or boot; RLS is not enforced; every question returns HTTP 500. See [the scaffold review](https://github.com/JawadulHadi/omni-io/blob/main/docs/reviews/2026-09-29-scaffold-review.md).
+- It does not build, migrate or boot; RLS is not enforced; every question returns HTTP 500. See [the scaffold review](https://github.com/JawadulHadi/omnisupport/blob/main/docs/reviews/2026-09-29-scaffold-review.md).
 
-[Unreleased]: https://github.com/JawadulHadi/omni-io/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/JawadulHadi/omni-io/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/JawadulHadi/omni-io/compare/v0.2.0...v1.0.0
-[0.2.0]: https://github.com/JawadulHadi/omni-io/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/JawadulHadi/omni-io/releases/tag/v0.1.0
+[Unreleased]: https://github.com/JawadulHadi/omnisupport/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/JawadulHadi/omnisupport/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/JawadulHadi/omnisupport/compare/v0.2.0...v1.0.0
+[0.2.0]: https://github.com/JawadulHadi/omnisupport/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/JawadulHadi/omnisupport/releases/tag/v0.1.0

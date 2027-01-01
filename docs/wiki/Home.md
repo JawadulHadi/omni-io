@@ -29,8 +29,8 @@ Every answer records why it landed where it did. Tenants can't see each other's 
 | | |
 | --- | --- |
 | **Status** | v1.1.0, deployable with one command, not yet running in production |
-| **Licence** | [MIT](https://github.com/JawadulHadi/omni-io/blob/main/LICENSE) |
-| **Security** | Report privately, see [SECURITY.md](https://github.com/JawadulHadi/omni-io/blob/main/SECURITY.md) |
-| **Contributing** | [CONTRIBUTING.md](https://github.com/JawadulHadi/omni-io/blob/main/CONTRIBUTING.md) · [Code of Conduct](https://github.com/JawadulHadi/omni-io/blob/main/CODE_OF_CONDUCT.md) |
+| **Licence** | [MIT](https://github.com/JawadulHadi/omnisupport/blob/main/LICENSE) |
+| **Security** | Report privately, see [SECURITY.md](https://github.com/JawadulHadi/omnisupport/blob/main/SECURITY.md) |
+| **Contributing** | [CONTRIBUTING.md](https://github.com/JawadulHadi/omnisupport/blob/main/CONTRIBUTING.md) · [Code of Conduct](https://github.com/JawadulHadi/omnisupport/blob/main/CODE_OF_CONDUCT.md) |
 
-The wiki is a map. The repository's [`docs/`](https://github.com/JawadulHadi/omni-io/tree/main/docs) folder is the source of truth: it is versioned with the code and reviewed in pull requests.
+The wiki is a map. The repository's [`docs/`](https://github.com/JawadulHadi/omnisupport/tree/main/docs) folder is the source of truth: it is versioned with the code and reviewed in pull requests.
